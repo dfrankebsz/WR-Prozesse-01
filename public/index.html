@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#183b43"/>
+  <meta name="description" content="CampusPrint Prozesswelt: realistische Einkaufsprozesse erleben, Entscheidungen treffen und BPMN modellieren."/>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <title>CampusPrint · Prozesswelt Einkauf</title>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="CampusPrint – Startseite">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="m8 10 12-6 12 6-4 9-4-2v17H16V17l-4 2z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="m16 24 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span>
+        <span><strong>CampusPrint</strong><small>PROZESSWELT</small></span>
+      </a>
+      <div class="topbar-center"><span class="status-pulse"></span><span>Einkauf · Standort Leipzig</span><span class="top-divider"></span><span id="topClock">08:15</span></div>
+      <div class="top-actions"><span class="save-status" id="saveStatus">Lokal gespeichert</span><button class="icon-btn" type="button" id="guideBtn" aria-label="Steuerungshilfe öffnen" title="Steuerung">?</button><button class="icon-btn" type="button" id="resetBtn" aria-label="Spielstand zurücksetzen" title="Zurücksetzen">↺</button></div>
+    </header>
+
+    <div class="content-grid">
+      <aside class="sidebar" aria-label="Lernpfad und Aufgaben">
+        <div class="sidebar-overline"><span class="pill tiny">PILOT · ABTEILUNG 01</span><span class="status-tag">LIVE SIMULATION</span></div>
+        <div class="sidebar-intro"><span class="section-eyebrow">Ihr Arbeitstag</span><h1>Einkauf.<br/><em>Ihre Entscheidungen<br/>zählen.</em></h1><p>Arbeiten Sie mit echten Geschäftsdaten aus dem fiktiven Unternehmen CampusPrint.</p></div>
+        <div class="progress-card"><div class="progress-top"><span>Ihr Fortschritt</span><strong id="progressText">0 / 5</strong></div><div class="meter"><div class="meter-fill" id="meterFill"></div></div><span class="progress-caption" id="progressCaption">Einarbeitung beginnt</span></div>
+        <nav class="journey" id="journey" aria-label="Lernabschnitte"></nav>
+        <div class="sidebar-note"><span class="note-icon">✦</span><p><strong>Wichtig:</strong> Die anspruchsvolle Mission modellieren Sie nach dem Spiel selbstständig auf Papier. Das Spiel zeigt zunächst keine Musterlösung.</p></div>
+      </aside>
+
+      <main class="main-area">
+        <section class="mission-heading" aria-labelledby="missionTitle">
+          <div class="mission-heading-text"><span class="section-eyebrow" id="phaseLabel">SCHICHTBEGINN</span><h2 id="missionTitle">Willkommen im Einkauf</h2><p id="missionSubtitle">Ihr Büro wartet auf Sie. Starten Sie mit einem kurzen Wissenscheck.</p></div>
+          <div class="mission-kpi"><span>PROZESSPUNKTE</span><strong id="scoreDisplay">000</strong></div>
+        </section>
+
+        <section class="office-shell" aria-label="Begehbares CampusPrint-Einkaufsbüro">
+          <div class="office-topline"><span class="office-live"><span></span> LIVE · EINKAUFSBÜRO</span><span class="office-help">Arbeitsplatz anklicken oder Pfeiltasten / WASD nutzen</span></div>
+          <div class="office-scene" id="officeScene" tabindex="0" aria-label="Einkaufsbüro. Mit Pfeiltasten oder WASD gehen, auf Arbeitsplatz klicken zum Öffnen.">
+            <img class="office-photo" src="assets/einkaufsbuero.webp" alt="Modernes CampusPrint-Einkaufsbüro mit Materialregalen, Besprechungsecke und Arbeitsplätzen"/>
+            <div class="scene-vignette"></div>
+            <div id="player" class="player" aria-hidden="true">
+              <div class="player-shadow"></div><div class="player-body"><span class="player-hair"></span><span class="player-face"></span><span class="player-shirt"></span><span class="player-arms"></span><span class="player-pants"></span></div><div class="player-name">SIE</div>
+            </div>
+            <div class="hotspots" id="hotspots"></div>
+            <div class="scene-caption"><span class="scene-caption-dot"></span><span id="sceneCaption">Wählen Sie einen Arbeitsplatz.</span></div>
+            <div class="touch-pad" id="touchPad" aria-label="Steuerkreuz für Smartphone">
+              <button type="button" data-move="up" aria-label="Nach oben gehen">▲</button>
+              <div><button type="button" data-move="left" aria-label="Nach links gehen">◀</button><button type="button" data-move="down" aria-label="Nach unten gehen">▼</button><button type="button" data-move="right" aria-label="Nach rechts gehen">▶</button></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="quick-section" aria-labelledby="quickTitle">
+          <div class="section-heading"><h3 id="quickTitle">Arbeitsplätze</h3><span>Zum Arbeitsplatz gehen oder direkt öffnen</span></div>
+          <div id="stationDock" class="station-dock"></div>
+        </section>
+        <div class="mobile-tip">Tipp: Auf dem Smartphone können Sie die Arbeitsplätze direkt über die Kacheln öffnen.</div>
+      </main>
+
+      <aside class="context-panel" aria-label="Auftrag und Vorgangshistorie">
+        <div class="context-head"><span class="section-eyebrow">AUFTRAGSMONITOR</span><span class="context-online">● Aktiv</span></div>
+        <div class="context-title"><h3 id="taskCardTitle">Neuer Arbeitstag</h3><p id="taskCardBody">Starten Sie die Einarbeitung über den Button.</p></div>
+        <button id="primaryAction" class="primary-action" type="button">Schicht starten <span aria-hidden="true">↗</span></button>
+        <div class="context-divider"></div>
+        <div class="case-file"><div><span class="section-eyebrow">VORGANG</span><strong id="caseLabel">CP-2481</strong></div><span class="case-chip" id="caseChip">VORBEREITUNG</span></div>
+        <div class="case-info" id="caseInfo"><div><small>Artikel</small><span>Hoodie · Schwarz</span></div><div><small>Benötigt</small><span>180 Stück</span></div><div><small>Lieferfrist</small><span>Mi · 14:00</span></div></div>
+        <div class="context-divider"></div>
+        <div class="log-head"><h4>Vorgangsprotokoll</h4><span id="logCount">0 Einträge</span></div>
+        <div class="log-list" id="logList"><p class="empty-log">Noch keine Einträge. Ihre Entscheidungen werden hier dokumentiert.</p></div>
+        <button id="logButton" type="button" class="log-button">Prozessnotizen ansehen ↗</button>
+        <p class="local-note">Ihr Spielstand wird in diesem Browser gespeichert.</p>
+      </aside>
+    </div>
+  </div>
+
+  <div id="modalRoot" class="modal-root hidden" aria-hidden="true">
+    <div class="modal-backdrop" data-dismiss="true"></div>
+    <div class="modal-window" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+      <div class="modal-bar"><span class="modal-brand" id="modalBrand">CAMPUSPRINT / WORKSPACE</span><button id="modalClose" class="modal-close" type="button" aria-label="Fenster schließen">✕</button></div>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
