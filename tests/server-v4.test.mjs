@@ -1,0 +1,34 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import auth from '../netlify/functions/auth.mjs';
+import progress from '../netlify/functions/progress.mjs';
+import admin from '../netlify/functions/admin.mjs';
+import {emptyGame} from '../netlify/lib/shared.mjs';
+const base='https://campusprint-unterricht.netlify.app/.netlify/functions/';
+function call(action,endpoint='auth',body=null,cookie=null){const headers={origin:'https://campusprint-unterricht.netlify.app',...(cookie?{cookie}:{})};if(body!==null)headers['content-type']='application/json';return action(new Request(base+endpoint,{method:body===null?'GET':'POST',headers,body:body===null?undefined:JSON.stringify(body)}))}
+const body=async(res)=>res.json();const cookie=res=>res.headers.get('set-cookie')?.split(';')[0];
+test('Netlify-Blobs-Konten, 15 Prozesse, zwei Geräte und Lehrer-Verwaltung',async()=>{
+ process.env.TEACHER_ACCESS_CODE='unterricht-sehr-sicher-2026';
+ let res=await call(auth,'auth',{action:'register',klasse:'11a',nick:'ProzessFuchs',password:'eigenesPasswort123'});
+ assert.equal(res.status,201);const k1=cookie(res);const signup=await body(res);assert.equal(signup.progress.game.version,4);
+ res=await call(auth,'auth',{action:'login',klasse:'11a',nick:'ProzessFuchs',password:'eigenesPasswort123'});assert.equal(res.status,200);const k2=cookie(res);
+ const a=emptyGame();a.activeId='einkauf-intro';a.runs['einkauf-intro'].step=3;a.runs['einkauf-intro'].logs=[{title:'Bedarf',detail:'120'}];
+ let save=await body(await call(progress,'progress',{epoch:signup.progress.epoch,game:a},k1));assert.equal(save.progress.game.runs['einkauf-intro'].step,3);
+ const b=emptyGame();b.activeId='vertrieb-advanced';b.runs['vertrieb-advanced'].step=4;b.runs['vertrieb-advanced'].logs=[{title:'Änderung',detail:'140 Hoodies'}];
+ save=await body(await call(progress,'progress',{epoch:signup.progress.epoch,game:b},k2));assert.equal(save.progress.game.runs['einkauf-intro'].step,3);assert.equal(save.progress.game.runs['vertrieb-advanced'].step,4);
+ const other=emptyGame();other.runs['personal-advanced'].step=4;other.runs['buchhaltung-intro'].completed=true;other.runs['produktion-advanced'].step=5;save=await body(await call(progress,'progress',{epoch:signup.progress.epoch,game:other},k2));assert.equal(save.progress.game.runs['personal-advanced'].step,4);assert.equal(save.progress.game.runs['buchhaltung-intro'].completed,true);assert.equal(save.progress.game.runs['produktion-advanced'].step,5);
+ const newer=emptyGame();newer.runs['einkauf-intro'].attempt=1;newer.runs['einkauf-intro'].step=0;
+ save=await body(await call(progress,'progress',{epoch:signup.progress.epoch,game:newer},k1));assert.equal(save.progress.game.runs['einkauf-intro'].step,0);assert.equal(save.progress.game.runs['vertrieb-advanced'].step,4);
+ const bad=await call(admin,'admin',{action:'login',code:'wrong'});assert.equal(bad.status,403);
+ const teacher=await call(admin,'admin',{action:'login',code:process.env.TEACHER_ACCESS_CODE});assert.equal(teacher.status,200);const tk=cookie(teacher);
+ const roster=await body(await call(admin,'admin',null,tk));assert.equal(roster.users.length,1);assert.equal(roster.users[0].processes['vertrieb-advanced'].step,4);assert.equal(Object.keys(roster.users[0].processes).length,15);
+ const key=roster.users[0].key;
+ const pw=await body(await call(admin,'admin',{action:'reset-password',key},tk));assert.ok(pw.temporary.length>10);
+ assert.equal((await call(progress,'progress',null,k1)).status,401);
+ const newlogin=await call(auth,'auth',{action:'login',klasse:'11a',nick:'ProzessFuchs',password:pw.temporary});assert.equal(newlogin.status,200);
+ const freshCookie=cookie(newlogin);
+ const reset=await body(await call(admin,'admin',{action:'reset-user',key},tk));assert.match(reset.message,/zurückgesetzt/);
+ const after=await body(await call(progress,'progress',null,freshCookie));assert.equal(after.progress.game.runs['vertrieb-advanced'].step,0);
+ const wipe=await body(await call(admin,'admin',{action:'reset-all',confirm:'ALLE'},tk));assert.match(wipe.message,/zurückgesetzt/);
+ const del=await call(admin,'admin',{action:'delete-user',key,confirm:'ProzessFuchs'},tk);assert.equal(del.status,200);
+});

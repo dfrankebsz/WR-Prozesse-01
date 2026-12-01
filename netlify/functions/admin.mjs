@@ -3,7 +3,7 @@ import {readBody,activeProgress,clearFailed,endSession,fail,getSession,hashPassw
 export default async function handler(req){try{
  if(req.method==='GET'){
   const s=await getSession(req);if(s?.role!=='teacher')return fail('Lehrerzugang erforderlich',401);
-  const results=[];for await(const page of users().list({paginate:true}))for(const row of page.blobs){const u=await users().get(row.key,{type:'json'});if(!u)continue;const p=await activeProgress(u),g=p.game;results.push({key:row.key,nick:u.nick,klasse:u.klasse,createdAt:u.createdAt,updatedAt:p.updatedAt,phase:g.phase,quizSkipped:g.quizSkipped,introStep:g.introStep,advancedStep:g.advancedStep,paperFinished:g.paperFinished,bonusFinished:g.bonusFinished,score:g.score,coins:g.coins,helpUsed:g.helpUsed})}
+  const results=[];for await(const page of users().list({paginate:true}))for(const row of page.blobs){const u=await users().get(row.key,{type:'json'});if(!u)continue;const p=await activeProgress(u),g=p.game;results.push({key:row.key,nick:u.nick,klasse:u.klasse,createdAt:u.createdAt,updatedAt:p.updatedAt,processes:Object.fromEntries(Object.entries(g.runs).map(([id,r])=>[id,{step:r.step,stage:r.stage,completed:r.completed,helpUsed:r.helpUsed,logs:r.logs.length}])),quizSkipped:Object.values(g.quiz).reduce((sum,q)=>sum+(q.skipped||0),0),score:g.score,coins:g.coins})}
   results.sort((a,b)=>a.klasse.localeCompare(b.klasse,'de')||a.nick.localeCompare(b.nick,'de'));return json({ok:true,users:results});
  }
  if(req.method!=='POST')return fail('Methode nicht erlaubt',405);if(!originOkay(req))return fail('Ungültiger Ursprung',403);const data=await readBody(req);

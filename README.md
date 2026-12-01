@@ -1,58 +1,61 @@
-# CampusPrint – Prozesswelt Einkauf V2
+# CampusPrint – Prozesswelt V4 · Fünf Unternehmensabteilungen
 
-Eigenständiger, browserbasierter Lernkurs für das Berufliche Gymnasium: realistische Einkaufsprozesse erleben, Entscheidungen treffen, einen Einführungsprozess durch Drag-and-drop in BPMN zuordnen und den anspruchsvolleren Prozess eigenständig auf Papier modellieren. **Nur die Abteilung Einkauf** ist enthalten.
+Eigenständiges Web-Lernspiel für WR UE 2 am Beruflichen Gymnasium. **Fünf Abteilungen, 15 unabhängige Geschäftsprozesse**: pro Abteilung ein Einführungsfall, ein anspruchsvollerer Fall und ein freiwilliger Bonus. Der frühere UE-1-Kurs ist nicht Bestandteil dieses Projekts.
 
-## Inhalt der neuen Version
+## Ablauf für die Lernenden
 
-1. **Freiwilliger Wiederholungscheck:** vier Quizfragen zu den Aufgaben/Zielen/Berufen aus WR UE 1. Jede Frage oder das gesamte Quiz ist überspringbar.
-2. **Einführungsfall:** E-Mail zum Bedarf (100 × M, 80 × L) lesen, verfügbare und reservierte Bestände unterscheiden, Fehlmengen M 60 und L 60 berechnen, Bedarfsliste im Bestellsystem erstellen.
-3. **BPMN-Werkbank:** vier Tätigkeiten per Drag-and-drop oder Touch-Zuordnung in eine vorgezeichnete Prozessstruktur einfügen.
-4. **Anspruchsvoller Fall:** Angebote vergleichen, zunächst TextilNord auswählen, Bestellung über 120 Hoodies eingeben, verspätete Bestellbestätigung erkennen, zurück zum Lieferantenportal, rechtzeitigen Ersatz FairWear auswählen, **zusätzliche Entscheidung zur Mehrkostenfreigabe** bei 84 € (Grenze: 50 €), alte Bestellung stornieren und neue bestellen, Bestätigung prüfen. Die bestehende Rückschleife bleibt erhalten. Zwei XOR-Entscheidungen im Modell.
-5. **BPMN auf Papier:** eigenständig zeichnen; vollständige Lösung nicht im öffentlichen Kurs. Optionaler Vorlagenassistent mit **zwei bewussten Rückfrage-Hürden** und Drag-and-drop-Einordnung (8 Aufgabenfelder).
-6. **Freiwilliger Bonusfall:** 300er-Mengenrabatt gegen 120er-Bedarf, 150 freie Lagerplätze und Kapitalbindung abwägen. Eigener Abschluss mit Abzeichen.
-7. **Gamification:** XP, Coins, Coin-Shop für Avatarfarben, Abzeichen und Fortschrittsanzeige.
+1. Abteilung wählen; den freiwilligen Wissenscheck aus UE 1 absolvieren oder einzelne Fragen beziehungsweise das gesamte Quiz überspringen.
+2. Einen Prozess **frei und ohne Freischaltvoraussetzungen** öffnen. Realistische E-Mails und betriebliche Anwendungen enthalten die nötigen Sachinformationen. Richtige Handlungen werden in einem **eigenen Vorgangsprotokoll für genau diesen Prozess** gespeichert.
+3. Nach dem **Einführungsprozess** folgt die interaktive Zuordnung von Tätigkeiten in ein vorstrukturiertes BPMN. Auch durch Antippen nutzbar.
+4. Den **anspruchsvollen Prozess** zunächst vollständig selbst spielen und anschließend **allein auf Papier als BPMN modellieren**; danach mit der Expertengruppe vergleichen. Eine optionale BPMN-Strukturhilfe erscheint erst nach zwei ausdrücklichen Bestätigungen. Diese Hilfe liefert keine fertige Musterlösung.
+5. Den **Bonusprozess** freiwillig spielen. Er kann auch vor den anderen Fällen gestartet werden.
 
-## GitHub → Netlify: Einrichtung
+| Abteilung | Einführungsfall | Anspruchsvoller Fall | Bonusfall |
+|---|---|---|---|
+| Einkauf | Materialbedarf ermitteln | Lieferung sichern, Rückschleife und Mehrkostenfreigabe | Mengenrabatt gegen Kapitalbindung |
+| Vertrieb | Kundenanfrage vollständig erfassen | Mengenänderung und alternative Kundenzusagen | Reklamation bearbeiten |
+| Personal | Weiterbildungsanfrage bearbeiten | Bewerbungen und fehlende Unterlagen prüfen | Schichttausch koordinieren |
+| Buchhaltung | Eingangsrechnung sachlich und rechnerisch prüfen | Kundenforderung, Teilzahlung und zwei Folgeverläufe | Skonto und Zahlungsfreigabe |
+| Produktion & Qualität | Fertigungsauftrag vorbereiten | Parallele Material-/Maschinenprüfung und Nacharbeitsschleife | Fehlerhafte Charge nacharbeiten |
 
-1. **ZIP entpacken** und alle enthaltenen Dateien und Ordner im **Stammverzeichnis eines neuen GitHub-Repositories** hochladen. Nicht die ZIP als einzelne Datei committen.
-2. In Netlify **Add new project → Import an existing project → GitHub** wählen und das Repository auswählen.
-3. Build-Befehl: **`npm run build`**, Veröffentlichungsverzeichnis: **`dist`**. Das Projekt enthält eine `netlify.toml` mit diesen Einstellungen sowie dem Functions-Verzeichnis `netlify/functions`.
-4. Unter **Project configuration / Environment variables** eine Variable **`TEACHER_ACCESS_CODE`** mit Ihrem eigenen geheimen Code mit **mindestens 12 Zeichen** anlegen. Den Code nicht in GitHub, README oder Client-Dateien eintragen. Danach den Netlify-Deploy neu auslösen.
-5. Spiel starten: `https://IHRE-SEITE.netlify.app/`.
-6. Lehrkraftbereich: `https://IHRE-SEITE.netlify.app/teacher.html` und dort den zuvor in Netlify hinterlegten Code eingeben.
+**Hinweis zum fachlichen Niveau:** Geschäftsfälle sind ausdrücklich fiktive Übungsbeispiele. Zahlen und Vereinbarungen gelten nur für den jeweils angegebenen Fall. Bei der Eingangsrechnung wird nur der Nettobetrag berechnet; Umsatzsteuerbuchungen sind dort nicht Lerngegenstand. Bei Forderungen wird eine Rechnung nur dann ausgeglichen, wenn die zugehörigen Bankeingänge tatsächlich belegt sind.
 
-### Server und Anmeldung
+## Eigenständige Prozesse und Konten
 
-- **Keine Supabase-Datenbank, kein SQL-Editor, keine allgemeine `AUTH`-Variable.** Netlify Functions verwenden `@netlify/blobs` zur Speicherung von Nutzern, Sitzungen, Anmeldeversuchen und Fortschritten.
-- Schüler wählen **Klasse/Lerngruppe, Nickname und Passwort**; Standard-Lerngruppe im Formular: `Einkauf`. Das Passwort wird serverseitig mit **scrypt und individuellem Salt** gespeichert, nicht im Klartext.
-- Anmeldung ist **freiwillig**. Gäste spielen ohne Login; ihr Fortschritt liegt in `localStorage` dieses Browsers. Bei Registrierung wird ein vorhandener Gast-Spielstand übertragen.
-- Angemeldete Lernende erhalten einen sicheren `HttpOnly`, `Secure`, `SameSite=Lax` Session-Cookie. Ihr Fortschritt wird in Netlify Blobs gespeichert und kann mit demselben Nicknamen, derselben Lerngruppe und demselben Passwort auf anderen Geräten abgerufen werden.
-- Wird während einer Sitzung das Netz unterbrochen, läuft das Spiel lokal weiter. Ein späterer Abgleich versucht, neuere lokale Fortschritte zu übernehmen; Änderungen und Resets auf mehreren Geräten sollten nacheinander vorgenommen werden.
-- Im Lehrkraftbereich: Lerngruppen filtern, Fortschritt sehen, einzelnes Konto zurücksetzen, Konto vollständig löschen, vorläufiges Passwort erzeugen, **alle Fortschritte** löschen (Konten bleiben bestehen).
-- Das vorläufige Passwort ist nur direkt nach dem Reset sichtbar. Nach dem Login kann die lernende Person ein eigenes Passwort vergeben.
-- Netlify Blobs ist **kein separates SQL-System** und benötigt bei normalem Netlify-Betrieb keine von Ihnen manuell einzutragenden Datenbank-Zugangsdaten.
+Jeder der 15 Fälle hat einen unabhängigen Status (`play`, `map`, `paper`, `done`), Protokoll, Entscheidungen und Hilfezugriff. Alle Fälle können frei gestartet, unterbrochen, fortgesetzt und **einzeln zurückgesetzt** werden. Die globale Protokollübersicht ist nach Abteilung und Fall geordnet; einzelne Protokolle können kopiert werden.
 
-### Datenschutz und Sicherheit
+Die Bibliothek hat ein optionales Gastprofil (nur lokaler Fortschritt) und selbstgewählte Lerngruppen-/Nickname-/Passwort-Konten (geräteübergreifender Fortschritt). XP, Coins, Avatar-Outfits und Abzeichen gehören zum Profil. Ältere V3-Einkaufs-/Vertriebsstände können bei Verwendung derselben Netlify-Site übernommen werden. Der Server bewahrt Fortschritte verschiedener Prozesse beim Synchronisieren unabhängig voneinander und beachtet einzelne Wiederholungsversuche.
 
-Verwenden Sie keine Klarnamen oder schulisch verwendeten Kennwörter als Nickname/Passwort. Vor Unterrichtseinsatz schulische Datenschutzvorgaben prüfen; auch pseudonyme Nicknames, IP-/Serverprotokolle und Lernstände können personenbezogene Daten darstellen. Der Lehrerzugang ist durch den Code und serverseitige Sitzungsprüfung geschützt; API-Ausgaben mit Schülerdaten dürfen nicht öffentlich sein. Funktionen, die Daten verändern, prüfen die gleiche Herkunft. Fehlanmeldungen werden begrenzt. Ein öffentliches Frontend kann keinen absolut fälschungssicheren Lernstand gewährleisten.
+## Bereitstellung über GitHub und Netlify
 
-**Wichtig:** Keine echten Lehrkraft-Musterlösungen in dieses öffentliche Schüler-Repository laden. Für Lehrkräfte gibt es ein separates Paket mit `.drawio`-Dateien.
+**Die ZIP erst entpacken und die Projektdateien in das Hauptverzeichnis eines GitHub-Repositories hochladen.** Nicht nur die ZIP-Datei selbst committen.
 
-## Bedienung
+1. Das GitHub-Repository in Netlify importieren.
+2. Build-Befehl: `npm run build`; Veröffentlichungsverzeichnis: `dist`; Functions: `netlify/functions`. Diese Einstellungen stehen bereits in `netlify.toml`.
+3. In **Netlify → Site configuration → Environment variables** `TEACHER_ACCESS_CODE` als geheimen eigenen Code mit mindestens **12 Zeichen** festlegen. Danach erforderlichenfalls neu deployen.
+4. Lehrkraftzugang: `https://IHRE-SEITE.netlify.app/teacher.html`.
 
-- Windows/Linux/Mac: Browser, Klick auf Stationen, WASD/Pfeiltasten, E/Enter in Arbeitsplatznähe.
-- Android/iOS/iPadOS: Touch, eingeblendetes Steuerkreuz und direkt anklickbare Arbeitsplatzkarten.
-- BPMN-Karten lassen sich ziehen oder durch Tippen auf Begriff + Zielfeld setzen; horizontales Scrollen ermöglicht die Ansicht des größeren Hilfediagramms.
-- Layout enthält Responsive-Regeln, Touch-Ziele, Tastaturbedienung und `prefers-reduced-motion`.
-- Der Kurs zeigt **keine Bearbeitungszeitvorgaben oder Countdown-Timer**. Liefertermine im betriebswirtschaftlichen Fall dienen ausschließlich als relevante Prozessdaten.
+Keine allgemeine `AUTH`-Variable, kein Supabase, kein SQL-Editor. Schülerkonten, Sessions und Spielstände werden mit **Netlify Functions** und **Netlify Blobs** gespeichert. Nur lokal oder bei statischem Hosting funktioniert der Gastmodus; Cloud-Login benötigt die Netlify-Functions-Umgebung.
 
-## Technischer Teststand
+### Lehrkraftansicht
 
-- Quellcode-Syntax geprüft, vollständiger Lernpfad und Bonusfall mit automatisiertem DOM-Test durchgespielt.
-- Funktionen zu Registrierung, Anmeldung, Sessions, Cloud-Fortschritt, Passwort-Neuvergabe und Lehrer-Reset **mit einem lokalen In-Memory-Nachbau von Netlify Blobs** geprüft. Dies ist kein Live-Test des Netlify-Servers.
-- `npm run build` erzeugt das `dist`-Verzeichnis. Das Verzeichnis und `node_modules` gehören **nicht** in das GitHub-Upload-ZIP.
-- **Nicht als erledigt werten:** tatsächlicher Netlify-Deploy, echte Blobs-Speicherung und visuelle Prüfung unter Chrome/Edge/Safari/iOS/Android; diese müssen nach dem Deployment mit echten Geräten getestet werden. Die Browser-Testumgebung in der Erstellungssitzung hat lokale Aufrufe blockiert.
+Nicknames und Lerngruppen filtern, **15 einzelne Prozessstände** pro Person sehen, XP und Hilfeverwendung prüfen, einzelne Nutzerfortschritte oder sämtliche Spielstände zurücksetzen, Konten entfernen, Passwörter neu vergeben. Die Musterlösungen sind **nicht** in diesem öffentlichen Repository enthalten; das Lehrkraft-Diagrammpaket wird getrennt bereitgestellt.
 
-## KI-Hinweis
+### Steuerung und Geräte
 
-Im Footer der Lernwelt steht der angeforderte KI-Nachweis mit Datum 01.12.2026 und ChatGPT (OpenAI, GPT-6) sowie einem Link zu den Empfehlungen der Universität Hamburg. Bitte prüfen Sie vor Veröffentlichung, ob die Aussage zur abschließenden fachlichen und redaktionellen Prüfung durch die Lehrkraft tatsächlich zutrifft.
+Desktop: Maus, Pfeiltasten oder WASD. `E` oder Enter nahe einem Arbeitsplatz. Mobilgeräte: Touch-Steuerkreuz, Arbeitsplätze antippen, BPMN-Karte antippen und danach deren Zielposition antippen. Die Oberfläche ist responsiv für aktuelle Browser unter Windows, macOS, iOS/iPadOS und Android konzipiert. Ein echter Geräte-/Crossbrowser-Test nach Netlify-Deployment bleibt erforderlich.
+
+## Tests
+
+```bash
+npm test
+npm run build
+```
+
+Die Tests ersetzen `@netlify/blobs` ausschließlich während des Tests durch einen lokalen In-Memory-Store. In der produktiven Netlify-Umgebung wird das echte Blobs-Paket verwendet. Build-Ausgabe `dist/` und lokale `node_modules/` gehören **nicht** in die GitHub-ZIP.
+
+Der automatische Testpfad deckt alle fünf Wissenschecks strukturell, alle 15 Fallinformationen, die neun neuen interaktiven Fälle, die Bestands-/Zahlungsberechnungen, die Prozessprotokolle, die beiden BPMN-Hilfebestätigungen, die Konto-/Lehrer-API und das Zusammenführen von Fortschritten mehrerer Geräte ab. Produktive Netlify-Dienste und Smartphone-Browser können dadurch nicht vollständig ersetzt werden.
+
+## KI-Nachweis
+
+Der gewünschte KI-Nachweis ist im Kursfooter hinterlegt, mit Datum 01.12.2026 und ChatGPT (OpenAI, GPT-6). Die fachliche/redaktionelle Prüfung und die Formulierung müssen vor dem Unterricht durch die kurserstellende Lehrkraft abschließend überprüft werden.

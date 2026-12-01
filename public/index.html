@@ -3,86 +3,75 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-  <meta name="theme-color" content="#183b43"/>
-  <meta name="description" content="CampusPrint Prozesswelt: realistische Einkaufsprozesse erleben, Entscheidungen treffen und BPMN modellieren."/>
+  <meta name="theme-color" content="#13383d"/>
+  <meta name="description" content="CampusPrint Prozesswelt: fünf Unternehmensabteilungen in realistischen Geschäftsprozessen erleben und BPMN selbst modellieren."/>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"/>
   <link rel="stylesheet" href="styles.css"/>
-  <title>CampusPrint · Prozesswelt Einkauf</title>
+  <title>CampusPrint · Prozesswelt – Fünf Abteilungen</title>
 </head>
 <body>
   <div id="app" class="app-shell">
     <header class="topbar">
-      <a class="brand" href="./" aria-label="CampusPrint – Startseite">
+      <a class="brand" href="./" aria-label="CampusPrint Prozesswelt – Startseite">
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="m8 10 12-6 12 6-4 9-4-2v17H16V17l-4 2z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="m16 24 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span>
         <span><strong>CampusPrint</strong><small>PROZESSWELT</small></span>
       </a>
-      <div class="topbar-center"><span class="status-pulse"></span><span>Einkauf · Standort Leipzig</span><span class="top-divider"></span><span id="topClock" class="decorative-clock">08:15</span></div>
+      <div class="topbar-center"><span class="status-pulse"></span><span id="topDept">Fünf Abteilungen</span><span class="top-divider"></span><span>WR · Geschäftsprozesse</span></div>
       <div class="top-actions"><span class="save-status" id="saveStatus">Gast · lokal</span><button class="profile-btn" id="accountBtn" type="button">♙ Gast / Anmelden</button><button class="icon-btn" type="button" id="wardrobeBtn" title="Avatar anpassen" aria-label="Avatar anpassen">✦</button><button class="icon-btn" type="button" id="trophyBtn" title="Abzeichen anzeigen" aria-label="Abzeichen anzeigen">🏅</button><button class="icon-btn" type="button" id="guideBtn" aria-label="Steuerungshilfe öffnen" title="Steuerung">?</button><button class="icon-btn" type="button" id="resetBtn" aria-label="Spielstand zurücksetzen" title="Zurücksetzen">↺</button></div>
     </header>
-
     <div class="content-grid">
-      <aside class="sidebar" aria-label="Lernpfad und Aufgaben">
-        <div class="sidebar-overline"><span class="pill tiny">PILOT · ABTEILUNG 01</span><span class="status-tag">LIVE SIMULATION</span></div>
-        <div class="sidebar-intro"><span class="section-eyebrow">Ihr Arbeitstag</span><h1>Einkauf.<br/><em>Ihre Entscheidungen<br/>zählen.</em></h1><p>Arbeiten Sie mit echten Geschäftsdaten aus dem fiktiven Unternehmen CampusPrint.</p></div>
-        <div class="progress-card"><div class="progress-top"><span>Ihr Fortschritt</span><strong id="progressText">0 / 5</strong></div><div class="meter"><div class="meter-fill" id="meterFill"></div></div><span class="progress-caption" id="progressCaption">Einarbeitung beginnt</span></div>
-        <nav class="journey" id="journey" aria-label="Lernabschnitte"></nav>
-        <div class="sidebar-note"><span class="note-icon">✦</span><p><strong>Wichtig:</strong> Die anspruchsvolle Mission modellieren Sie nach dem Spiel selbstständig auf Papier. Das Spiel zeigt zunächst keine Musterlösung.</p></div>
+      <aside class="sidebar" aria-label="Abteilungen und frei wählbare Prozesse">
+        <div class="sidebar-overline"><span class="pill tiny">WR · UE 2</span><span class="status-tag">5 ABTEILUNGEN</span></div>
+        <div class="sidebar-intro"><span class="section-eyebrow">Ihr Unternehmen</span><h1>Ihre Rolle.<br/><em>Ihre Entscheidungen.</em></h1><p>Wählen Sie eine Abteilung und starten Sie jeden Prozess unabhängig von den anderen.</p></div>
+        <div class="progress-card"><div class="progress-top"><span>Abgeschlossene Fälle</span><strong id="progressText">0 / 15</strong></div><div class="meter"><div class="meter-fill" id="meterFill"></div></div><span class="progress-caption" id="progressCaption">Jeder Fall ist frei wählbar.</span></div>
+        <div class="section-heading compact"><h3>Abteilung wählen</h3></div>
+        <div class="department-tabs" id="departmentTabs" role="group" aria-label="Abteilung auswählen"></div>
+        <div class="section-heading compact"><h3>Prozesse</h3><span>Jederzeit wechselbar</span></div>
+        <nav class="journey process-journey" id="journey" aria-label="Unabhängig startbare Fälle"></nav>
+        <button id="quizOpen" type="button" class="quiz-small">◇ Freiwilligen Wissenscheck öffnen</button>
+        <div class="sidebar-note"><span class="note-icon">✦</span><p><strong>Modellierung:</strong> Den Einführungsprozess ordnen Sie am BPMN-Board zu. Den anspruchsvollen Prozess zeichnen Sie zuerst selbstständig auf Papier.</p></div>
       </aside>
-
       <main class="main-area">
         <section class="mission-heading" aria-labelledby="missionTitle">
-          <div class="mission-heading-text"><span class="section-eyebrow" id="phaseLabel">SCHICHTBEGINN</span><h2 id="missionTitle">Willkommen im Einkauf</h2><p id="missionSubtitle">Ihr Büro wartet auf Sie. Starten Sie mit einem kurzen Wissenscheck.</p></div>
+          <div class="mission-heading-text"><span class="section-eyebrow" id="phaseLabel">FREIE PROZESSWAHL</span><h2 id="missionTitle">Wählen Sie Ihren Fall.</h2><p id="missionSubtitle">Lernstände und Vorgangsprotokolle sind für jeden Prozess getrennt.</p></div>
           <div class="kpi-row"><div class="mission-kpi"><span>XP</span><strong id="scoreDisplay">000</strong></div><div class="mission-kpi coin-kpi"><span>COINS</span><strong id="coinDisplay">0</strong></div><div class="mission-kpi badge-kpi"><span>ABZEICHEN</span><strong id="badgeDisplay">0</strong></div></div>
         </section>
-
-        <section class="office-shell" aria-label="Begehbares CampusPrint-Einkaufsbüro">
-          <div class="office-topline"><span class="office-live"><span></span> LIVE · EINKAUFSBÜRO</span><span class="office-help">Arbeitsplatz anklicken oder Pfeiltasten / WASD nutzen</span></div>
-          <div class="office-scene" id="officeScene" tabindex="0" aria-label="Einkaufsbüro. Mit Pfeiltasten oder WASD gehen, auf Arbeitsplatz klicken zum Öffnen.">
-            <img class="office-photo" src="assets/einkaufsbuero.webp" alt="Modernes CampusPrint-Einkaufsbüro mit Materialregalen, Besprechungsecke und Arbeitsplätzen"/>
+        <section class="case-chooser" id="caseChooser" aria-labelledby="caseChooserTitle">
+          <div class="section-heading"><h3 id="caseChooserTitle">Ihre Einsätze</h3><span>Jeden Auftrag einzeln starten oder fortsetzen</span></div>
+          <div id="caseCards" class="case-cards"></div>
+        </section>
+        <section class="office-shell" aria-label="Begehbares CampusPrint-Büro">
+          <div class="office-topline"><span class="office-live"><span></span><span id="officeDept">LIVE · EINKAUFSBÜRO</span></span><span class="office-help">Arbeitsplatz anklicken · Pfeiltasten / WASD · Smartphone-Tasten</span></div>
+          <div class="office-scene" id="officeScene" tabindex="0" aria-label="Begehbares Büro mit auswählbaren Arbeitsplätzen">
+            <img class="office-photo" id="officePhoto" src="assets/einkaufsbuero.webp" alt="Modernes CampusPrint-Einkaufsbüro"/>
             <div class="scene-vignette"></div>
-            <div id="player" class="player" aria-hidden="true">
-              <div class="player-shadow"></div><div class="player-body"><span class="player-hair"></span><span class="player-face"></span><span class="player-shirt"></span><span class="player-arms"></span><span class="player-pants"></span></div><div class="player-name">SIE</div>
-            </div>
+            <div id="player" class="player" aria-hidden="true"><div class="player-shadow"></div><div class="player-body"><span class="player-hair"></span><span class="player-face"></span><span class="player-shirt"></span><span class="player-arms"></span><span class="player-pants"></span></div><div class="player-name">SIE</div></div>
             <div class="hotspots" id="hotspots"></div>
             <div class="scene-caption"><span class="scene-caption-dot"></span><span id="sceneCaption">Wählen Sie einen Arbeitsplatz.</span></div>
-            <div class="touch-pad" id="touchPad" aria-label="Steuerkreuz für Smartphone">
-              <button type="button" data-move="up" aria-label="Nach oben gehen">▲</button>
-              <div><button type="button" data-move="left" aria-label="Nach links gehen">◀</button><button type="button" data-move="down" aria-label="Nach unten gehen">▼</button><button type="button" data-move="right" aria-label="Nach rechts gehen">▶</button></div>
-            </div>
+            <div class="touch-pad" id="touchPad" aria-label="Steuerkreuz für Smartphone"><button type="button" data-move="up" aria-label="Nach oben gehen">▲</button><div><button type="button" data-move="left" aria-label="Nach links gehen">◀</button><button type="button" data-move="down" aria-label="Nach unten gehen">▼</button><button type="button" data-move="right" aria-label="Nach rechts gehen">▶</button></div></div>
           </div>
         </section>
-
-        <section class="quick-section" aria-labelledby="quickTitle">
-          <div class="section-heading"><h3 id="quickTitle">Arbeitsplätze</h3><span>Zum Arbeitsplatz gehen oder direkt öffnen</span></div>
-          <div id="stationDock" class="station-dock"></div>
-        </section>
-        <div class="mobile-tip">Tipp: Auf dem Smartphone können Sie die Arbeitsplätze direkt über die Kacheln öffnen.</div>
+        <section class="quick-section" aria-labelledby="quickTitle"><div class="section-heading"><h3 id="quickTitle">Arbeitsplätze</h3><span>Auf mobilen Geräten direkt öffnen</span></div><div id="stationDock" class="station-dock"></div></section>
+        <div class="mobile-tip">Sie können Arbeitsplätze antippen, ohne zuvor die Spielfigur zu bewegen.</div>
       </main>
-
-      <aside class="context-panel" aria-label="Auftrag und Vorgangshistorie">
+      <aside class="context-panel" aria-label="Aktueller Prozess und geordnete Vorgangsprotokolle">
         <div class="context-head"><span class="section-eyebrow">AUFTRAGSMONITOR</span><span class="context-online">● Aktiv</span></div>
-        <div class="context-title"><h3 id="taskCardTitle">Neuer Arbeitstag</h3><p id="taskCardBody">Starten Sie die Einarbeitung über den Button.</p></div>
-        <button id="primaryAction" class="primary-action" type="button">Schicht starten <span aria-hidden="true">↗</span></button>
+        <div class="context-title"><h3 id="taskCardTitle">Bereit für einen Auftrag</h3><p id="taskCardBody">Wählen Sie einen Fall. Bereits begonnene Prozesse bleiben separat gespeichert.</p></div>
+        <button id="primaryAction" class="primary-action" type="button">Prozess auswählen ↗</button>
         <div class="context-divider"></div>
-        <div class="case-file"><div><span class="section-eyebrow">VORGANG</span><strong id="caseLabel">CP-2481</strong></div><span class="case-chip" id="caseChip">VORBEREITUNG</span></div>
-        <div class="case-info" id="caseInfo"><div><small>Artikel</small><span>Hoodie · Schwarz</span></div><div><small>Benötigt</small><span>180 Stück</span></div><div><small>Lieferfrist</small><span>Mi · 14:00</span></div></div>
+        <div class="case-file"><div><span class="section-eyebrow">VORGANG</span><strong id="caseLabel">—</strong></div><span class="case-chip" id="caseChip">FREIE WAHL</span></div>
+        <div class="case-info" id="caseInfo"></div>
         <div class="context-divider"></div>
-        <div class="log-head"><h4>Vorgangsprotokoll</h4><span id="logCount">0 Einträge</span></div>
-        <div class="log-list" id="logList"><p class="empty-log">Noch keine Einträge. Ihre Entscheidungen werden hier dokumentiert.</p></div>
-        <button id="logButton" type="button" class="log-button">Prozessnotizen ansehen ↗</button>
-        <p class="local-note">Ohne Anmeldung lokal. Mit Lernprofil geräteübergreifend über Netlify gespeichert.</p>
+        <div class="log-head"><h4>Prozessprotokoll</h4><span id="logCount">0 Einträge</span></div>
+        <p id="logProcessName" class="log-process-name">Noch kein Prozess gewählt.</p>
+        <div class="log-list" id="logList"><p class="empty-log">Starten Sie einen Prozess, um seine Schritte getrennt zu dokumentieren.</p></div>
+        <button id="logButton" type="button" class="log-button">Alle geordneten Prozessprotokolle ↗</button>
+        <p class="local-note">Gast: lokal. Lernprofil: geräteübergreifend mit Netlify Functions + Blobs.</p>
       </aside>
     </div>
-    <footer class="course-footer"><details><summary>KI-Nachweis und Impressumshinweis</summary><p><strong>KI-Nachweis:</strong> Die Konzeption, Gestaltung und technische Überarbeitung dieses Kurses erfolgten am <strong>01.12.2026</strong> unter Nutzung von <strong>ChatGPT (OpenAI, GPT-6)</strong>. Das KI-Werkzeug wurde insbesondere zur Strukturierung von Kursinhalten sowie zur Erstellung und Überarbeitung von HTML und CSS eingesetzt. Einzelne Grafiken wurden ebenfalls KI-gestützt erstellt. Die fachliche und redaktionelle Prüfung sowie die abschließende Auswahl und Anpassung der Inhalte erfolgten durch die kurserstellende Lehrkraft.</p><p>Die Kennzeichnung orientiert sich an den <a href="https://www.uni-hamburg.de/lehre-navi/lehrende/orientierungsrahmen-gki" target="_blank" rel="noopener noreferrer">Empfehlungen der Universität Hamburg zum Umgang mit generativer KI</a>.</p><p>CampusPrint ist ein fiktives Übungsunternehmen. Bitte verwenden Sie keine echten Klarnamen oder persönliche Passwörter für den Unterricht.</p><p><a href="teacher.html">Lehrerzugang</a></p></details></footer>
+    <footer class="course-footer"><details><summary>KI-Nachweis und Impressumshinweis</summary><p><strong>KI-Nachweis:</strong> Die Konzeption, Gestaltung und technische Überarbeitung dieses Kurses erfolgten am <strong>01.12.2026</strong> unter Nutzung von <strong>ChatGPT (OpenAI, GPT-6)</strong>. Das KI-Werkzeug wurde insbesondere zur Strukturierung von Kursinhalten sowie zur Erstellung und Überarbeitung von HTML und CSS eingesetzt. Einzelne Grafiken wurden ebenfalls KI-gestützt erstellt. Die fachliche und redaktionelle Prüfung sowie die abschließende Auswahl und Anpassung der Inhalte erfolgten durch die kurserstellende Lehrkraft.</p><p>Die Kennzeichnung orientiert sich an den <a href="https://www.uni-hamburg.de/lehre-navi/lehrende/orientierungsrahmen-gki" target="_blank" rel="noopener noreferrer">Empfehlungen der Universität Hamburg zum Umgang mit generativer KI</a>.</p><p>CampusPrint ist ein fiktives Übungsunternehmen. Verwenden Sie für Unterrichtskonten keine echten Klarnamen und keine anderweitig verwendeten Passwörter.</p><p><a href="teacher.html">Lehrerzugang</a></p></details></footer>
   </div>
-
-  <div id="modalRoot" class="modal-root hidden" aria-hidden="true">
-    <div class="modal-backdrop" data-dismiss="true"></div>
-    <div class="modal-window" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
-      <div class="modal-bar"><span class="modal-brand" id="modalBrand">CAMPUSPRINT / WORKSPACE</span><button id="modalClose" class="modal-close" type="button" aria-label="Fenster schließen">✕</button></div>
-      <div class="modal-content" id="modalContent"></div>
-    </div>
-  </div>
+  <div id="modalRoot" class="modal-root hidden" aria-hidden="true"><div class="modal-backdrop" data-dismiss="true"></div><div class="modal-window" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="modal-bar"><span class="modal-brand" id="modalBrand">CAMPUSPRINT / WORKSPACE</span><button id="modalClose" class="modal-close" type="button" aria-label="Fenster schließen">✕</button></div><div class="modal-content" id="modalContent"></div></div></div>
   <div id="accountShade" class="account-shade hidden" aria-hidden="true"><div class="account-backdrop"></div><section class="account-dialog" role="dialog" aria-modal="true" aria-label="Lernprofil"><button type="button" class="account-close" id="accountClose" aria-label="Lernprofil schließen">✕</button><div id="accountBox"></div></section></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script type="module" src="game.js"></script>
