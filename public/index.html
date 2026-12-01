@@ -16,8 +16,8 @@
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="m8 10 12-6 12 6-4 9-4-2v17H16V17l-4 2z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="m16 24 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span>
         <span><strong>CampusPrint</strong><small>PROZESSWELT</small></span>
       </a>
-      <div class="topbar-center"><span class="status-pulse"></span><span>Einkauf · Standort Leipzig</span><span class="top-divider"></span><span id="topClock">08:15</span></div>
-      <div class="top-actions"><span class="save-status" id="saveStatus">Lokal gespeichert</span><button class="icon-btn" type="button" id="guideBtn" aria-label="Steuerungshilfe öffnen" title="Steuerung">?</button><button class="icon-btn" type="button" id="resetBtn" aria-label="Spielstand zurücksetzen" title="Zurücksetzen">↺</button></div>
+      <div class="topbar-center"><span class="status-pulse"></span><span>Einkauf · Standort Leipzig</span><span class="top-divider"></span><span id="topClock" class="decorative-clock">08:15</span></div>
+      <div class="top-actions"><span class="save-status" id="saveStatus">Gast · lokal</span><button class="profile-btn" id="accountBtn" type="button">♙ Gast / Anmelden</button><button class="icon-btn" type="button" id="wardrobeBtn" title="Avatar anpassen" aria-label="Avatar anpassen">✦</button><button class="icon-btn" type="button" id="trophyBtn" title="Abzeichen anzeigen" aria-label="Abzeichen anzeigen">🏅</button><button class="icon-btn" type="button" id="guideBtn" aria-label="Steuerungshilfe öffnen" title="Steuerung">?</button><button class="icon-btn" type="button" id="resetBtn" aria-label="Spielstand zurücksetzen" title="Zurücksetzen">↺</button></div>
     </header>
 
     <div class="content-grid">
@@ -32,7 +32,7 @@
       <main class="main-area">
         <section class="mission-heading" aria-labelledby="missionTitle">
           <div class="mission-heading-text"><span class="section-eyebrow" id="phaseLabel">SCHICHTBEGINN</span><h2 id="missionTitle">Willkommen im Einkauf</h2><p id="missionSubtitle">Ihr Büro wartet auf Sie. Starten Sie mit einem kurzen Wissenscheck.</p></div>
-          <div class="mission-kpi"><span>PROZESSPUNKTE</span><strong id="scoreDisplay">000</strong></div>
+          <div class="kpi-row"><div class="mission-kpi"><span>XP</span><strong id="scoreDisplay">000</strong></div><div class="mission-kpi coin-kpi"><span>COINS</span><strong id="coinDisplay">0</strong></div><div class="mission-kpi badge-kpi"><span>ABZEICHEN</span><strong id="badgeDisplay">0</strong></div></div>
         </section>
 
         <section class="office-shell" aria-label="Begehbares CampusPrint-Einkaufsbüro">
@@ -70,9 +70,10 @@
         <div class="log-head"><h4>Vorgangsprotokoll</h4><span id="logCount">0 Einträge</span></div>
         <div class="log-list" id="logList"><p class="empty-log">Noch keine Einträge. Ihre Entscheidungen werden hier dokumentiert.</p></div>
         <button id="logButton" type="button" class="log-button">Prozessnotizen ansehen ↗</button>
-        <p class="local-note">Ihr Spielstand wird in diesem Browser gespeichert.</p>
+        <p class="local-note">Ohne Anmeldung lokal. Mit Lernprofil geräteübergreifend über Netlify gespeichert.</p>
       </aside>
     </div>
+    <footer class="course-footer"><details><summary>KI-Nachweis und Impressumshinweis</summary><p><strong>KI-Nachweis:</strong> Die Konzeption, Gestaltung und technische Überarbeitung dieses Kurses erfolgten am <strong>01.12.2026</strong> unter Nutzung von <strong>ChatGPT (OpenAI, GPT-6)</strong>. Das KI-Werkzeug wurde insbesondere zur Strukturierung von Kursinhalten sowie zur Erstellung und Überarbeitung von HTML und CSS eingesetzt. Einzelne Grafiken wurden ebenfalls KI-gestützt erstellt. Die fachliche und redaktionelle Prüfung sowie die abschließende Auswahl und Anpassung der Inhalte erfolgten durch die kurserstellende Lehrkraft.</p><p>Die Kennzeichnung orientiert sich an den <a href="https://www.uni-hamburg.de/lehre-navi/lehrende/orientierungsrahmen-gki" target="_blank" rel="noopener noreferrer">Empfehlungen der Universität Hamburg zum Umgang mit generativer KI</a>.</p><p>CampusPrint ist ein fiktives Übungsunternehmen. Bitte verwenden Sie keine echten Klarnamen oder persönliche Passwörter für den Unterricht.</p><p><a href="teacher.html">Lehrerzugang</a></p></details></footer>
   </div>
 
   <div id="modalRoot" class="modal-root hidden" aria-hidden="true">
@@ -82,6 +83,7 @@
       <div class="modal-content" id="modalContent"></div>
     </div>
   </div>
+  <div id="accountShade" class="account-shade hidden" aria-hidden="true"><div class="account-backdrop"></div><section class="account-dialog" role="dialog" aria-modal="true" aria-label="Lernprofil"><button type="button" class="account-close" id="accountClose" aria-label="Lernprofil schließen">✕</button><div id="accountBox"></div></section></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script type="module" src="game.js"></script>
 </body>

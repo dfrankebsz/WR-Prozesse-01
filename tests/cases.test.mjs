@@ -27,7 +27,7 @@ test('Lieferkriterien und Kosten bleiben konsistent',()=>{
 test('Vorwissen und Spielprozesse sind gegenüber V12 verkürzt',()=>{
  assert.equal(QUIZ.length,4);
  assert.equal(INTRO_STEPS.length,4);
- assert.equal(ADV_STEPS.length,6);
+ assert.equal(ADV_STEPS.length,7);
  assert.equal(PHASES.length,5);
  assert.ok(QUIZ.every(q=>q.correct>=0&&q.correct<q.a.length));
  assert.ok(INTRO_STEPS.every(s=>s.correct>=0&&s.correct<s.options.length));
@@ -36,11 +36,12 @@ test('Vorwissen und Spielprozesse sind gegenüber V12 verkürzt',()=>{
 });
 test('BPMN-Strukturen haben passende Tätigkeitskarten und eine echte XOR-Aufteilung',()=>{
  assert.equal(INTRO_TASKS.length,4);
- assert.equal(ADV_TASKS.length,7);
+ assert.equal(ADV_TASKS.length,8);
  assert.equal(new Set(INTRO_TASKS.map(t=>t.id)).size,4);
- assert.equal(new Set(ADV_TASKS.map(t=>t.id)).size,7);
+ assert.equal(new Set(ADV_TASKS.map(t=>t.id)).size,8);
  assert.match(js,/Bestand ausreichend\?/);
  assert.match(js,/Termin rechtzeitig\?/);
+ assert.match(js,/Mehrpreis über 50 €\?/);
  assert.match(js,/Ja → kein Nachkauf/);
  assert.match(js,/Strukturhilfe: Begriffe einordnen/);
  assert.match(js,/on\s*drop|ondrop/);
@@ -55,7 +56,7 @@ test('Pflicht: Papierphase und zweifache Warnung vor der Modellierungshilfe',()=
  assert.match(js,/phase:'paper'/);
  assert.match(js,/Mein Papiermodell ist erstellt/);
 });
-test('Standalone-Projekt ohne Altspiel-Module oder Netlify-Abhängigkeiten',()=>{
+test('Eigenständiges Projekt ohne alte UE-1-Spielmodule',()=>{
  assert.ok(STORAGE_KEY.includes('prozesswelt-einkauf'));
  assert.equal(newGame().phase,'welcome');
  assert.equal(newGame().advancedStep,0);
@@ -74,4 +75,17 @@ test('Alle im Haupt-UI referenzierten festen Elemente existieren',()=>{
  // This ensures at least all static UI controls are present; modal controls are injected at runtime.
  for(const id of ['modalRoot','modalBrand','modalContent','modalClose','hotspots','stationDock','player','touchPad','progressText','primaryAction','logList','guideBtn','resetBtn','toast'])assert.ok(ids.has(id),`${id} fehlt im HTML`);
  assert.ok([...js.matchAll(fromApp)].length>30);
+});
+
+test('Lizenzhinweis, Netlify-Blobs-Anmeldung und Lehreradministration vorhanden',()=>{
+ assert.match(html,/KI-Nachweis/);
+ assert.match(html,/ChatGPT \(OpenAI, GPT-6\)/);
+ assert.match(html,/accountBtn/);
+ assert.match(html,/teacher.html/);
+ const auth=readFileSync(new URL('../netlify/functions/auth.mjs',import.meta.url),'utf8');
+ const admin=readFileSync(new URL('../netlify/functions/admin.mjs',import.meta.url),'utf8');
+ const account=readFileSync(new URL('../public/account.js',import.meta.url),'utf8');
+ assert.match(auth,/register/);assert.match(auth,/login/);assert.match(admin,/TEACHER_ACCESS_CODE/);
+ assert.match(admin,/reset-all/);assert.match(admin,/reset-password/);assert.match(admin,/delete-user/);
+ assert.match(account,/Cloud/);assert.match(js,/quizSkipAll/);
 });

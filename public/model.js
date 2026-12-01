@@ -44,6 +44,7 @@ export const ADV_STEPS = Object.freeze([
   {station:'order',title:'Bestellung erstellen',task:'Erstellen Sie die Bestellung mit den benötigten Größen und Mengen.'},
   {station:'mail',title:'Bestellbestätigung prüfen',task:'Prüfen Sie die tatsächliche, schriftliche Lieferbestätigung.'},
   {station:'vendors',title:'Alternative beurteilen',task:'Welche Alternative sichert den Termin und die Druckeignung?'},
+  {station:'mail',title:'Mehrkosten freigeben lassen',task:'Prüfen Sie, ob der höhere Bestellwert freigegeben werden muss.'},
   {station:'order',title:'Bestellung korrigieren',task:'Stornieren Sie die alte Bestellung und beauftragen Sie die Alternative.'}
 ]);
 export const INTRO_TASKS = Object.freeze([
@@ -59,11 +60,18 @@ export const ADV_TASKS = Object.freeze([
   {id:'d',text:'Bestellbestätigung prüfen'},
   {id:'e',text:'Liefertermin dokumentieren'},
   {id:'f',text:'Alternative prüfen'},
-  {id:'g',text:'Alte Bestellung stornieren und neu bestellen'}
+  {id:'g',text:'Mehrpreis prüfen und Freigabe einholen'},
+  {id:'h',text:'Alte Bestellung stornieren und neu bestellen'}
 ]);
 export function freeStock(row){return row.stock-row.reserved;}
 export function missingBySize(){return {m:REQUIRED.m-freeStock(INVENTORY[0]),l:REQUIRED.l-freeStock(INVENTORY[1])};}
 export function orderTotal(price,quantity=120){return Math.round(price*quantity*100)/100;}
 export function isViableOffer(offer){return offer.quality && offer.quantity && offer.dateFinal!=='Do., 10:00';}
-export function newGame(){return {version:1,phase:'welcome',quizIndex:0,introStep:0,advancedStep:0,score:0,activity:[],introMap:{},helpMap:{},helpPrompt:0,finalMail:false,helpUsed:false,helpFinished:false,paperFinished:false,player:{x:51,y:82},gameTime:0};}
-export const STORAGE_KEY='campusprint-prozesswelt-einkauf-v1';
+export function newGame(){return {version:2,phase:'welcome',quizIndex:0,quizSkipped:0,introStep:0,advancedStep:0,score:0,coins:0,streak:0,achievements:[],outfit:'classic',ownedOutfits:['classic'],activity:[],introMap:{},helpMap:{},helpPrompt:0,approvalGranted:false,finalMail:false,helpUsed:false,helpFinished:false,paperFinished:false,bonusUnlocked:false,bonusStep:0,bonusFinished:false,player:{x:51,y:82},gameTime:0};}
+export const BONUS_STEPS=Object.freeze([
+  {station:'mail',title:'Bonusauftrag · Günstig auf Vorrat?',hint:'Prüfen Sie die Bedarfs-E-Mail für die Folgewoche.'},
+  {station:'stock',title:'Lagerkapazität kontrollieren',hint:'Schauen Sie auf freie Plätze und bereits reservierte Stellflächen.'},
+  {station:'vendors',title:'Mengenrabatt abwägen',hint:'Vergleichen Sie Ersparnis, Kapitalbindung und Lagerplatz.'},
+  {station:'order',title:'Einkaufsentscheidung festhalten',hint:'Dokumentieren Sie eine begründete Bestellung.'}
+]);
+export const STORAGE_KEY='campusprint-prozesswelt-einkauf-v2';

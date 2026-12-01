@@ -76,6 +76,7 @@ test('Komplette spielbare Einkaufsroute lässt sich ohne Sackgasse durchlaufen',
  walkFromPrimary();$('orderM').value='60';$('orderL').value='60';$('orderSend').onclick();
  $('noticeNext').onclick();frameToModal();pickChoice(1); // verspätete Lieferung
  walkFromPrimary();pickSupplier('fair');
+ walkFromPrimary();pickChoice(1); // Mehrkostenfreigabe dokumentieren
  walkFromPrimary();$('cancelOld').checked=true;$('verifyNew').checked=true;$('amendSend').onclick();
  pickChoice(0); // finale Bestätigung, automatisch ohne zusätzliche Station
  assert.equal(JSON.parse(memory.get(STORAGE_KEY)).phase,'paper');
@@ -86,10 +87,10 @@ test('Komplette spielbare Einkaufsroute lässt sich ohne Sackgasse durchlaufen',
  $('keepHelp').onclick();assert.ok($('modalContent').innerHTML.includes('Letzte Entscheidung'));
  $('lastBack').onclick();
  assert.equal(JSON.parse(memory.get(STORAGE_KEY)).helpUsed,false);
- // Now explicitly unlock and complete the optional seven-slot aid.
+ // Now explicitly unlock and complete the optional eight-slot aid.
  $('helpRequest').onclick();$('keepHelp').onclick();$('helpAccept').onclick();
  assert.equal(JSON.parse(memory.get(STORAGE_KEY)).helpUsed,true);
- for(const k of ['a','b','c','d','e','f','g']){
+ for(const k of ['a','b','c','d','e','f','g','h']){
   const tile=doc.querySelectorAll('.bpmn-tile').find(x=>x.dataset.tile===k);
   const slot=doc.querySelectorAll('.bpmn-slot').find(x=>x.dataset.slot===k);
   tile.onclick();slot.onclick();
@@ -99,4 +100,22 @@ test('Komplette spielbare Einkaufsroute lässt sich ohne Sackgasse durchlaufen',
  $('paperDone').onclick();
  assert.equal(JSON.parse(memory.get(STORAGE_KEY)).phase,'done');
  assert.ok(JSON.parse(memory.get(STORAGE_KEY)).score>100);
+ // The optional four-stage procurement bonus is a playable separate process.
+ $('bonusStart').onclick();
+ assert.equal(JSON.parse(memory.get(STORAGE_KEY)).phase,'bonus');
+ walkFromPrimary();pickChoice(1); // Bedarf / Lager check
+ walkFromPrimary();pickChoice(1); // Lager hat nicht genügend freie Stellplätze
+ walkFromPrimary();pickChoice(1); // 120 Stück bedarfsgerecht
+ walkFromPrimary();$('bonusStock').checked=true;$('bonusMoney').checked=true;$('bonusFinish').onclick();
+ assert.equal(JSON.parse(memory.get(STORAGE_KEY)).bonusFinished,true);
+ assert.equal(JSON.parse(memory.get(STORAGE_KEY)).phase,'done');
+ assert.ok(JSON.parse(memory.get(STORAGE_KEY)).achievements.includes('bonus-fuchs'));
+ $('bonusBack').onclick();
+ // Quiz skipping is available per-question AND for the entire quiz.
+ $('resetBtn').onclick();$('resetConfirm').onclick();
+ $('primaryAction').onclick();$('quizSkip').onclick();
+ assert.equal(JSON.parse(memory.get(STORAGE_KEY)).quizSkipped,1);
+ $('quizSkipAll').onclick();
+ assert.equal(JSON.parse(memory.get(STORAGE_KEY)).phase,'intro');
+ assert.equal(JSON.parse(memory.get(STORAGE_KEY)).quizSkipped,4);
 });
