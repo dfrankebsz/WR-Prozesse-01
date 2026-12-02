@@ -99,3 +99,73 @@
 .bpmn-parallel{display:grid;grid-template-columns:repeat(2,minmax(120px,1fr));align-content:center;gap:8px;min-width:270px;border:2px solid #94b9d1;border-radius:12px;padding:8px;background:#edf5fc}
 .bpmn-parallel .bpmn-node{width:100%;max-width:none;min-width:0!important}
 @media (max-width:650px){.bpmn-parallel{min-width:0;width:100%;grid-template-columns:1fr 1fr}.department-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* CampusPrint V5: lesbare Lernaufgaben und echte BPMN-Strukturansichten. */
+.modal-window{width:min(1020px,100%);max-height:min(94dvh,970px)}
+.panel-lead,.process-complete p,.soft-card p,.bpmn-note{font-size:15px;line-height:1.65;color:#334e4b}
+.panel-title{font-size:clamp(23px,3vw,34px);line-height:1.3}
+.prompt-title{font-size:17px;line-height:1.45;margin:22px 0 12px;color:#213e3b}
+.answer-choice,.game-actions button,.btn-main,.btn-secondary{font-size:15px;line-height:1.5;min-height:44px}
+.answer-choice{padding:16px 18px;font-weight:600}
+.answer-feedback{font-size:14px;line-height:1.65}
+.form-grid label,.form-grid input{font-size:15px}
+.form-grid input{padding:13px 15px;min-height:48px}
+.widget-head{font-size:12px;letter-spacing:.035em;line-height:1.5;flex-wrap:wrap;gap:8px}
+.widget-content,.message-lines{font-size:14px;line-height:1.65}
+.message-meta{font-size:13px}.message-meta strong{font-size:15px}
+.data-table,.metric span,.supplier-option span,.chat-bubble{font-size:13px;line-height:1.6}
+.data-table th{font-size:12px}
+.log-entry strong{font-size:14px}.log-entry p{font-size:13px;line-height:1.55}
+.journey-item .j-content strong,.case-mini-card p,.case-mini-card .mini-foot,.station-btn strong{font-size:12px}
+.journey-item .j-content small,.sidebar-intro p,.scene-caption{font-size:12px}
+.case-mini-card h4{font-size:16px}.case-mini-card .mini-tag{font-size:11px}
+.station-btn{min-height:78px}
+
+.bpmn-scroll{position:relative;width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;scroll-behavior:smooth;overscroll-behavior-inline:contain;touch-action:pan-x pan-y;border:1px solid #c9dbe4;border-radius:13px;background:#fcfdff;box-shadow:inset 0 0 0 2px #f4f8fc;scrollbar-color:#658b9b #e8f1f5;scrollbar-width:auto;margin:15px 0}
+.bpmn-canvas{position:relative;max-width:none;min-width:0}
+.bpmn-svg{position:absolute;inset:0;pointer-events:none;font-family:'DM Sans',system-ui,sans-serif}
+.bpmn-pool{stroke:#829aa8;stroke-width:1.6;fill:#fff}
+.bpmn-pool.external{fill:#f4f9ff;stroke:#8caac3}
+.bpmn-pool-label{font-size:15px;font-weight:800;fill:#1d5564}
+.bpmn-lane-label{font-size:11px;fill:#5c7585}
+.bpmn-shape-task{fill:#fff;stroke:#31647f;stroke-width:2.1}
+.bpmn-start{fill:#e9fff0;stroke:#31835b;stroke-width:2}
+.bpmn-end{fill:#eff2fa;stroke:#273f59;stroke-width:5}
+.bpmn-xor{fill:#ffedc8;stroke:#b98329;stroke-width:2}
+.bpmn-and{fill:#e2f2ff;stroke:#4372a4;stroke-width:2}
+.bpmn-gateway-sign{font-weight:900;font-size:26px;fill:#3a4556}
+.bpmn-edge{fill:none;stroke:#37566c;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.bpmn-edge.bpmn-message{stroke:#587a9b;stroke-dasharray:7 6}
+.bpmn-edge.bpmn-association{stroke:#8c99a3;stroke-dasharray:2 7;stroke-width:1.8}
+.bpmn-event-label{font-size:12px;font-weight:700;fill:#344953}
+.bpmn-svg-tasklabel{font-size:12px;line-height:1.5;fill:#234451;font-weight:600}
+.bpmn-task-number{font-size:11px;fill:#236a73;font-weight:900}
+.bpmn-flow-label{font-size:12px;fill:#6c4a26;font-weight:700}
+.bpmn-data{fill:#fff;stroke:#637c89;stroke-width:1.6}
+.bpmn-outside{fill:#e6f4ff;stroke:#678dae;stroke-width:1.7}
+.bpmn-slot-overlay{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;border:2px dashed #3b8c76;border-radius:7px;background:#e8f7ed;color:#173c36;font-size:13px;font-weight:650;line-height:1.32;padding:6px;overflow-wrap:anywhere;white-space:normal;touch-action:manipulation;cursor:pointer}
+.bpmn-slot-overlay.filled{background:#e5f1ff;border-style:solid;border-color:#517e9d}
+.bpmn-slot-overlay.selected,.bpmn-slot-overlay.drop-target,.bpmn-slot-overlay:focus-visible{background:#fff2c6;border-color:#b8842e;outline:3px solid #efd48d}
+.bpmn-inline-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 18px;font-size:12px;line-height:1.55;color:#425f6d}
+.bpmn-inline-legend span{background:#f1f6fa;padding:5px 8px;border-radius:7px}
+.bpmn-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.bpmn-tile{width:100%;max-width:none;min-height:60px;font-size:14px;line-height:1.45;padding:11px 13px;border:2px solid #adc5bf;overflow-wrap:anywhere;touch-action:manipulation}
+.bpmn-tile.used{opacity:.63}
+.bpmn-tile.active{background:#ffeebf;border:2px solid #b27b24;color:#31322c}
+.bpmn-select-fallback{margin:14px 0;border:1px solid #b9d1c9;border-radius:12px;padding:13px 16px;background:#f8fbf9}
+.bpmn-select-fallback summary,.bpmn-solution-steps summary{font-size:15px;cursor:pointer;font-weight:750;color:#285b56;line-height:1.6}
+.bpmn-select-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:11px;margin:15px 0}
+.bpmn-select-row{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:13px;color:#335f56}
+.bpmn-select-row select{min-width:0;max-width:100%;width:100%;padding:11px;background:white;border-radius:8px;border:1px solid #a9c5b9;color:#163d34;font-size:14px}
+.bpmn-select-row select:focus-visible{outline:3px solid #f2bf60}
+.bpmn-solution-steps{font-size:14px;margin:16px 0;padding:13px 16px;border:1px solid #d6e5df;border-radius:11px}
+.bpmn-solution-steps li{margin:7px 0;line-height:1.55}
+.bpmn-context{margin:17px 0;font-size:14px}
+@media (max-width:650px){
+ .modal-content{padding:22px 16px 30px}.panel-lead,.process-complete p,.soft-card p{font-size:14px}
+ .answer-choice,.game-actions button{font-size:14px;line-height:1.5}
+ .bpmn-tiles{grid-template-columns:1fr 1fr}.bpmn-tile{font-size:12px;min-height:65px}
+ .bpmn-inline-legend{font-size:11px}.bpmn-select-grid{grid-template-columns:1fr}
+ .station-btn strong{font-size:10px;overflow-wrap:anywhere}
+ .data-table th,.data-table td{font-size:11px}
+}
