@@ -243,3 +243,74 @@
 #app[data-device="phone"] .log-entry strong{font-size:14px}
 #app[data-device="phone"] .log-entry p{font-size:13px}
 #app[data-device="phone"] .top-actions{flex-wrap:wrap;justify-content:flex-end}
+
+/* CampusPrint V7: nachvollziehbare Prozessakten und aufgabenspezifische Hilfen.
+   Die zusätzliche Ansicht überdeckt nur den aktiven Dialog und löscht keine Eingaben. */
+.task-support-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:12px 0 18px}
+.task-support-bar .btn-secondary{flex:1 1 190px;min-height:47px;font-size:14px;font-weight:800;border-color:#95b9a9;color:#214f45;background:#f5fbf7}
+.task-support-bar .btn-secondary:hover,.task-support-bar .btn-secondary:focus-visible{background:#e5f5ec;border-color:#458f73}
+.task-support-bar .task-hint-button{background:#fff8e9;border-color:#dfbc76;color:#6b501e}
+.task-support-bar .task-hint-button:hover{background:#fff1cf;border-color:#ca9c46}
+#reviewButton{margin-bottom:8px;color:#226c54;background:#e8f6ec;border:1px solid #97c5ad}
+#reviewButton:disabled{opacity:.52;cursor:not-allowed}
+.support-panel{position:absolute;inset:48px 0 0;z-index:8;display:flex;flex-direction:column;min-height:0;background:#f9fcfa;border-top:1px solid #d5e5dd;box-shadow:0 -8px 26px rgba(13,54,46,.08)}
+.support-panel.hidden{display:none!important}
+.support-top{flex:none;padding:12px 24px;min-height:58px;background:#eaf5ee;border-bottom:1px solid #cfe4d8;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.support-top strong{font:800 15px/1.4 Manrope,sans-serif;color:#215b49}
+.support-close{background:#fff;border:1px solid #a9cdb9;color:#225b49;border-radius:10px;min-height:44px;padding:8px 14px;font-size:14px;font-weight:800;cursor:pointer}
+.support-close:hover,.support-close:focus-visible{background:#e4f2e9;outline-offset:3px}
+.support-scroll{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:22px 26px 35px;flex:1;font-size:15px;line-height:1.55}
+.support-title{font:800 clamp(21px,3vw,27px)/1.35 Manrope,sans-serif;color:#193e37;margin:8px 0 12px}
+.support-lead{font-size:15px;line-height:1.6;color:#335d50;margin:0 0 18px}
+.history-facts{background:#eaf5ee;border:1px solid #cbe4d4;border-radius:14px;padding:16px;margin-bottom:20px}
+.history-facts h3{margin:0 0 10px;font-size:17px}
+.history-facts dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.history-facts dl>div{background:white;border-radius:9px;padding:11px}
+.history-facts dt{font-weight:800;font-size:12px;color:#52766b}
+.history-facts dd{margin:5px 0 0;color:#194639;font-size:14px;overflow-wrap:anywhere;line-height:1.5}
+.history-list-heading,.hint-heading{font-size:17px;color:#19493c;margin:18px 0 12px}
+.history-list{display:grid;gap:10px}
+.history-entry{background:white;border:1px solid #bed9cc;border-radius:13px;overflow:hidden}
+.history-entry[open]{border-color:#68ab88;box-shadow:0 4px 16px rgba(38,99,70,.09)}
+.history-entry summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;padding:15px;font-size:15px;font-weight:750;color:#244a40}
+.history-entry summary::-webkit-details-marker{display:none}
+.history-number{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:9px;background:#e3f2e8;color:#296447;font-weight:800}
+.history-title{flex:1;line-height:1.4}
+.history-chevron{font-size:20px;color:#487c67;transform:rotate(0)}
+.history-entry[open] .history-chevron{transform:rotate(180deg)}
+.history-details{padding:5px 18px 18px;border-top:1px solid #e3ebe6;color:#2c5048}
+.history-lead,.history-prompt,.history-selected{font-size:14px;line-height:1.65}
+.history-document{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.history-document .widget-card{margin:12px 0}
+.history-document .widget-content,.history-document .message-lines{font-size:14px}
+.history-document .data-table{font-size:13px}
+.history-result{margin-top:14px;padding:14px;background:#eff7f1;border-left:4px solid #4a9d77;border-radius:8px;font-size:14px}
+.history-result p{line-height:1.55;margin:5px 0 0}
+.history-selected{background:#fff8e9;border-radius:8px;padding:11px}
+.review-empty{padding:22px;border:1px dashed #b6d1c3;border-radius:12px;color:#527065}
+.hint-guide{background:#eef6f1;border:1px solid #bbd9c9;border-left:5px solid #318665;border-radius:12px;padding:18px 20px;margin:12px 0}
+.hint-guide>strong{font-size:17px;color:#1b6046}
+.hint-guide p,.hint-guide li{font-size:15px;line-height:1.65;color:#304e43}
+.hint-guide ul{padding-left:22px;margin:10px 0 0}
+.hint-terms{margin:0;display:grid;gap:10px}
+.hint-term{border:1px solid #d0e3d8;background:white;border-radius:11px;padding:13px 15px}
+.hint-term dt{font-weight:850;font-size:15px;color:#175d43}
+.hint-term dd{margin:5px 0 0;font-size:14px;line-height:1.6;color:#38564d}
+.hint-reminder{font-size:14px;line-height:1.6;color:#5a6252;background:#fff7e7;padding:14px;border-radius:10px}
+.support-history-link{width:100%;margin-bottom:15px}
+@media (max-width:640px){
+ .support-panel{inset:43px 0 0}
+ .support-top{padding:8px 12px;min-height:56px}
+ .support-top strong{font-size:13px}
+ .support-close{font-size:13px;padding:8px 10px}
+ .support-scroll{padding:15px 13px 28px}
+ .history-facts dl{grid-template-columns:1fr}
+ .history-facts dl>div{padding:9px}
+ .history-entry summary{font-size:14px;padding:11px;gap:9px}
+ .history-details{padding:9px 11px 15px}
+ .history-document .widget-head{font-size:11px}
+ .history-document .data-table{font-size:12px}
+ .task-support-bar{gap:8px}
+ .task-support-bar .btn-secondary{flex:1 1 100%;min-height:48px;font-size:14px}
+ .hint-guide{padding:14px}
+}

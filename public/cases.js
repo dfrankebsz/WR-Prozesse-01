@@ -2,7 +2,7 @@ import {applyUpgrades} from './enhancements.js';
 import {MORE_DEPARTMENTS,MORE_QUIZZES,MORE_CASES,MORE_CASE_ORDER} from './cases-more.js';
 /** CampusPrint Prozesswelt: fünf Abteilungen, je drei unabhängig wählbare Fälle je Abteilung.
  * Sämtliche Personen, Angebote und Geschäftsnummern sind fiktive Unterrichtsdaten. */
-export const COURSE_VERSION = 6;
+export const COURSE_VERSION = 7;
 export const STORAGE_KEY = 'campusprint-prozesswelt-v3';
 export const DEPARTMENTS = {
  einkauf: {name:'Einkauf',short:'Beschaffung',subtitle:'Versorgen Sie die Produktion zuverlässig mit geeigneten Hoodies.',photo:'assets/einkaufsbuero.webp',alt:'Helles Einkaufsbüro mit Materialmustern, Regalen und Computerarbeitsplätzen',accent:'#3e957b',stations:[
@@ -125,7 +125,7 @@ applyUpgrades(CASES);
 export const CASE_ORDER={einkauf:['einkauf-intro','einkauf-advanced','einkauf-bonus'],vertrieb:['vertrieb-intro','vertrieb-advanced','vertrieb-bonus'],...MORE_CASE_ORDER};
 export const CASE_IDS=Object.keys(CASES);
 export function emptyRun(){return {attempt:0,solutionUsed:false,stage:'play',step:0,completed:false,helpUsed:false,helpLevel:0,labels:{},choices:{},logs:[]};}
-export function freshGame(){return {version:6,department:'einkauf',activeId:null,quiz:{einkauf:{idx:0,skipped:0,done:false},vertrieb:{idx:0,skipped:0,done:false},personal:{idx:0,skipped:0,done:false},buchhaltung:{idx:0,skipped:0,done:false},produktion:{idx:0,skipped:0,done:false}},runs:Object.fromEntries(CASE_IDS.map(k=>[k,emptyRun()])),score:0,coins:0,streak:0,achievements:[],outfit:'classic',ownedOutfits:['classic'],rewarded:[],player:{x:51,y:82}};}
+export function freshGame(){return {version:7,department:'einkauf',activeId:null,quiz:{einkauf:{idx:0,skipped:0,done:false},vertrieb:{idx:0,skipped:0,done:false},personal:{idx:0,skipped:0,done:false},buchhaltung:{idx:0,skipped:0,done:false},produktion:{idx:0,skipped:0,done:false}},runs:Object.fromEntries(CASE_IDS.map(k=>[k,emptyRun()])),score:0,coins:0,streak:0,achievements:[],outfit:'classic',ownedOutfits:['classic'],rewarded:[],player:{x:51,y:82}};}
 export function sanitizeText(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 export function progressCount(game){return CASE_IDS.filter(id=>game.runs?.[id]?.completed).length;}
 export function currentRun(game){return game.activeId&&game.runs?.[game.activeId]||null;}
@@ -135,9 +135,10 @@ export function percentage(game,id){const c=CASES[id],r=game.runs?.[id]||emptyRu
 // auf den erweiterten Ablauf umgerechnet. Protokolle und Einzel-Reset bleiben erhalten.
 export const V4_LENGTHS={'einkauf-intro':4,'einkauf-advanced':8,'einkauf-bonus':4,'vertrieb-intro':4,'vertrieb-advanced':5,'vertrieb-bonus':4,'personal-intro':4,'personal-advanced':5,'personal-bonus':4,'buchhaltung-intro':4,'buchhaltung-advanced':6,'buchhaltung-bonus':4,'produktion-intro':4,'produktion-advanced':6,'produktion-bonus':4};
 export function upgradeGame(previous){
- if(!previous||![3,4,5].includes(previous.version))return previous;
+ if(!previous||![3,4,5,6].includes(previous.version))return previous;
  const result=JSON.parse(JSON.stringify(previous));
- result.version=6;
+ result.version=7;
+ if(previous.version===6)return result; // Bestehende V6-Fälle und Protokolle ohne Reset übernehmen.
  for(const [id,r] of Object.entries(result.runs||{})){
   const old=V4_LENGTHS[id],now=CASES[id]?.steps.length;if(!old||!now)continue;
   if(previous.version===5){if(CASES[id]?.kind==='advanced'&&!r.completed){r.step=0;r.stage='play';r.logs=[];r.choices={};r.labels={};r.helpLevel=0;r.helpUsed=false;r.solutionUsed=false;}continue;}
