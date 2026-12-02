@@ -1,4 +1,4 @@
-/** CampusPrint V5: überprüfbare, fallbezogene Entscheidungspfade für WR/INFO 11.
+/** CampusPrint V6: überprüfbare, fallbezogene Entscheidungspfade für WR/INFO 11.
  * Bewahrt Fallkennungen und Stationskennungen der V4 (Cloud-Spielstände).
  * Die Zahlen sind ausschließlich Daten des fiktiven Modellunternehmens.
  */
@@ -264,10 +264,182 @@ export function applyUpgrades(cases){
   if(!st||st.type!=='choice')throw Error('Nuancierte Alternativen fehlen: '+stepId);
   for(const [index,answer] of Object.entries(options))st.options[Number(index)]=answer;
  }
+ // V6: Kompaktere anspruchsvolle Prozesse. Zwei sinnvolle Arbeitsschritte werden jeweils
+ // zusammengefasst. Die bedingten Wege, Rückführungen und AND-Zweige bleiben erhalten.
+ const shorten={
+  'einkauf-advanced':{
+   ids:['ea-vergleich','ea-bestellen','ea-spaet','ea-alternative','ea-freigabe','ea-korrektur'],
+   model:['Lieferangebote vergleichen','120 Hoodies bestellen','Lieferbestätigung prüfen','Ersatzlieferanten finden','Mehrkosten klären und freigeben lassen','Bestellung wechseln und neue Zusage prüfen']
+  },
+  'vertrieb-advanced':{
+   ids:['va-mail','va-kalkulation','va-kapazitaet','va-angebot','va-alternativen','va-abschluss'],
+   model:['Änderungswunsch erfassen','Neuen Preis berechnen','Liefertermin prüfen','Zwei Angebote vorbereiten','Kundenwahl aufnehmen','Auftrag bestätigen']
+  },
+  'personal-advanced':{
+   ids:['pa-auftrag','pa-unterlagen','pa-nachfrage','pa-voll','pa-eignung','pa-termin'],
+   model:['Bedarf und Kriterien festlegen','Bewerbungen prüfen','Fehlenden Nachweis anfordern','Unterlagen erneut prüfen','Eignung beurteilen','Gesprächstermine vereinbaren']
+  },
+  'buchhaltung-advanced':{
+   ids:['ba-mahnliste','ba-bank','ba-rest','ba-rueckmeldung','ba-nachweis','ba-abschluss'],
+   model:['Offene Rechnung öffnen','Bankzahlung zuordnen','Restbetrag berechnen','Kundenantwort einholen','Nachzahlung oder Nachfrist prüfen','Offene Rechnung richtig aktualisieren']
+  },
+  'produktion-advanced':{
+   ids:['qa-auftrag','qa-machine','qa-material','qa-test','qa-retest','qa-qualitaet'],
+   model:['Auftrag und Druckfreigabe prüfen','Maschine prüfen','Material prüfen','Probedruck herstellen und beurteilen','Druckfehler korrigieren und erneut testen','Hoodies drucken und Qualität prüfen']
+  }
+ };
+ for(const [id,conf] of Object.entries(shorten)){
+  const c=cases[id];const original=new Map(c.steps.map(step=>[step.id,step]));
+  c.steps=conf.ids.map(k=>{if(!original.has(k))throw Error('Station fehlt: '+k);return original.get(k)});
+  c.model=conf.model;
+  c.helpNote='Achten Sie auf beide Entscheidungen und die beschrifteten Alternativen.'+
+   (c.processLogic.parallel?' Beide Vorbereitungen müssen vor der Produktion abgeschlossen sein.':'')+
+   (c.processLogic.loop?' Ein Prüfschritt kann wiederholt werden.':'');
+ }
+ // Zusammengelegte Tätigkeiten ausformulieren, damit auch die kürzeren Prozesse
+ // weiterhin eine inhaltlich vollständige betriebliche Handlungskette ergeben.
+ const edit=(caseId,stepId,changes)=>Object.assign(by(caseId,stepId),changes);
+ edit('einkauf-advanced','ea-vergleich',{
+  title:'Passenden Lieferanten auswählen',
+  lead:'CampusPrint braucht 60 schwarze Hoodies in M und 60 in L bis Mittwoch, 14 Uhr. Vergleichen Sie Preis, Druckqualität und Liefertermin.',
+  prompt:'Welches Angebot prüfen Sie zuerst?',
+  log:'Lieferangebote geprüft und TextilNord ausgewählt',
+  detail:'TextilNord kostet 14,90 € je Hoodie. Die Ware ist druckgeeignet, aber der Termin muss noch bestätigt werden.'
+ });
+ edit('einkauf-advanced','ea-spaet',{
+  title:'Liefertermin überprüfen',
+  lead:'TextilNord bestätigt Donnerstag, 10 Uhr. CampusPrint benötigt die Hoodies aber bereits am Mittwoch um 14 Uhr.',
+  prompt:'Wie reagieren Sie auf die verspätete Lieferung?'
+ });
+ edit('einkauf-advanced','ea-alternative',{title:'Ersatzlieferanten prüfen',prompt:'Wer kann die Hoodies rechtzeitig und in der passenden Qualität liefern?'});
+ edit('einkauf-advanced','ea-freigabe',{
+  title:'84 € Mehrkosten freigeben lassen',
+  lead:'FairWear kostet für die 120 Hoodies insgesamt 84 € mehr. Ab 50 € Mehrkosten muss die Einkaufsleitung zustimmen.',
+  prompt:'Was erledigen Sie, bevor Sie bei FairWear bestellen?'
+ });
+ edit('einkauf-advanced','ea-korrektur',{
+  title:'Bestellung wechseln und Zusage sichern',
+  lead:'Die Einkaufsleitung hat zugestimmt. FairWear bestätigt 60 Hoodies in M und 60 in L für Mittwoch, 11 Uhr. Die alte Bestellung ist noch offen.',
+  prompt:'Wie sichern Sie die pünktliche Lieferung ohne Doppelbestellung?',
+  options:['TextilNord-Bestellung stornieren lassen, bei FairWear bestellen und die Zusage im System speichern','FairWear direkt beauftragen; TextilNord erst nach der neuen Lieferung stornieren','Nur den Lieferanten im alten Auftrag ändern, ohne Stornierung und neue Bestätigung'],
+  correct:0,
+  log:'Alte Bestellung storniert und FairWear-Zusage gespeichert',
+  detail:'TextilNord wurde storniert, FairWear beauftragt. Die Lieferung für Mittwoch, 11 Uhr ist bestätigt und im System eingetragen.'
+ });
+ edit('vertrieb-advanced','va-mail',{lead:'Die Klasse bestellt statt 120 nun 140 Hoodies. 25 davon sollen in Mint bedruckt werden. Der Termin soll möglichst Freitag bleiben.',prompt:'Was müssen Sie nach dieser Nachricht tun?'});
+ edit('vertrieb-advanced','va-kalkulation',{title:'Neuen Gesamtpreis berechnen',lead:'140 Hoodies kosten je 20 €. Für 25 davon fällt zusätzlich ein Farbaufpreis von 2 € an. Die 25 Hoodies sind bereits in den 140 enthalten.'});
+ edit('vertrieb-advanced','va-kapazitaet',{title:'Liefertermin mit Produktion klären',lead:'Die Produktion kann 140 Hoodies erst Dienstag liefern. Ohne Änderung bleiben 120 Hoodies bis Freitag möglich.'});
+ edit('vertrieb-advanced','va-angebot',{title:'Beide Möglichkeiten anbieten',prompt:'Welche zwei Angebote können Sie der Klasse schicken?'});
+ edit('vertrieb-advanced','va-alternativen',{lead:'Die Kundin erhält beide Angebote mit Preis und Liefertermin. Die Klasse darf zwischen beiden Varianten wählen.',prompt:'Welche Variante bestätigt die Kundin?'});
+ edit('vertrieb-advanced','va-abschluss',{title:'Bestätigung zur Kundenwahl senden',lead:'Die Klasse hat eine Variante gewählt. Im Kundenkonto müssen genau Menge, Sonderfarbe, Preis und Datum dieser Variante stehen.'});
+ edit('personal-advanced','pa-auftrag',{
+  title:'Stelle und Auswahlkriterien prüfen',
+  lead:'Die Produktion braucht eine neue Person für die Druckanlage. Für alle Bewerbungen gelten dieselben Kriterien: Erfahrung mit Produktionsanlagen und Bereitschaft zur Einarbeitung.',
+  prompt:'Wie bereiten Sie die Auswahl fair vor?',
+  options:['Stelle freigeben lassen und gleiche berufsbezogene Kriterien für alle festlegen','Zuerst Bewerbungen nach persönlichem Eindruck sortieren, dann Kriterien auswählen','Person mit längster Berufserfahrung sofort einladen, weitere Nachweise später prüfen'],
+  correct:0,
+  log:'Stelle und gemeinsame Auswahlkriterien festgelegt',
+  detail:'Die freie Stelle und die berufsbezogenen Mindestanforderungen wurden für alle Bewerbungen festgelegt.'
+ });
+ edit('personal-advanced','pa-unterlagen',{title:'Bewerbungsunterlagen prüfen',prompt:'Bei einer Bewerbung fehlt ein Nachweis. Wie gehen Sie damit um?'});
+ edit('personal-advanced','pa-voll',{title:'Vollständigkeit nochmals prüfen',lead:'Der angeforderte Nachweis ist eingetroffen. Bei fehlenden Unterlagen müsste die Personalabteilung erneut nachfragen.',prompt:'Wie geht es nach der erneuten Prüfung weiter?'});
+ edit('personal-advanced','pa-termin',{
+  title:'Auswahlgespräche organisieren',
+  lead:'Die geeigneten Bewerbenden stehen fest. Stimmen Sie nun Termine mit der Fachabteilung und den Bewerbenden ab.',
+  prompt:'Wie bereiten Sie die Gespräche vor?',
+  log:'Gespräche mit Fachabteilung und Bewerbenden geplant',
+  detail:'Die zuständige Fachabteilung wurde eingebunden und die Gesprächstermine abgestimmt.'
+ });
+ edit('buchhaltung-advanced','ba-mahnliste',{title:'Offene Rechnung prüfen',lead:'Zu einer Rechnung über 1.500 € ist noch nicht der gesamte Betrag bezahlt. Öffnen Sie zuerst den offenen Vorgang.'});
+ edit('buchhaltung-advanced','ba-bank',{title:'Zahlung im Kontoauszug prüfen',lead:'Im Kontoauszug stehen 900 € mit der Rechnungsnummer AR-425. Die Rechnung beträgt 1.500 €. Ordnen Sie die Zahlung richtig zu.'});
+ edit('buchhaltung-advanced','ba-rest',{title:'Restbetrag berechnen'});
+ edit('buchhaltung-advanced','ba-rueckmeldung',{title:'Kundenantwort auswerten',lead:'Sie fragen nach den noch offenen 600 €. Die Kundin kann entweder den Betrag nachzahlen oder um mehr Zeit bitten.',prompt:'Welche Antwort bearbeiten Sie?'});
+ edit('buchhaltung-advanced','ba-nachweis',{title:'Zahlung oder Nachfrist kontrollieren'});
+ edit('buchhaltung-advanced','ba-abschluss',{title:'Rechnungsstatus richtig speichern'});
+ edit('produktion-advanced','qa-auftrag',{
+  title:'Druckauftrag und Motiv prüfen',
+  lead:'CampusPrint soll eine Hoodie-Serie drucken. Prüfen Sie vor der Vorbereitung die bestellte Menge und ob die aktuelle Druckdatei freigegeben ist.',
+  prompt:'Was muss vor dem Druck geklärt sein?'
+ });
+ edit('produktion-advanced','qa-test',{
+  title:'Probedruck testen',
+  lead:'Maschine und Material sind unabhängig voneinander geprüft. Erst wenn beides bereit ist, kann der Probedruck starten. Der erste Druck ist leicht verschoben.',
+  prompt:'Wie gehen Sie mit dem fehlerhaften Probedruck um?'
+ });
+ edit('produktion-advanced','qa-retest',{
+  title:'Druckfehler beheben und nachprüfen',
+  lead:'Die Druckposition wurde angepasst. Machen Sie einen neuen Probedruck und prüfen Sie, ob der Fehler behoben ist.',
+  prompt:'Was ist nach der Korrektur wichtig?'
+ });
+ edit('produktion-advanced','qa-qualitaet',{
+  title:'Serie drucken und Qualität prüfen',
+  lead:'Der zweite Probedruck ist freigegeben. Jetzt läuft die Hoodie-Serie. Prüfen Sie regelmäßig Stichproben und halten Sie das Ergebnis fest.',
+  prompt:'Wie stellen Sie sicher, dass nur gute Hoodies ausgeliefert werden?',
+  log:'Hoodie-Serie hergestellt und Qualität geprüft',
+  detail:'Nach Freigabe des neuen Probedrucks wurde die Serie hergestellt und eine Qualitätsstichprobe dokumentiert.'
+ });
+ // Wiederholte Kontrollen sind auch im Spiel vorhanden – nicht nur im Diagramm.
+ by('einkauf-advanced','ea-spaet').variants={key:'ea-recheck',yes:{
+  title:'Neue Lieferbestätigung prüfen',
+  lead:'FairWear bestätigt die Lieferung von 60 × M und 60 × L am Mittwoch um 11 Uhr. Die Bestellung bei TextilNord ist bereits storniert.',
+  prompt:'Wie schließen Sie die neue Terminprüfung ab?',
+  options:['Menge, Qualität und Mittwochstermin prüfen und die Zusage im ERP speichern','Lieferdatum ohne Größen und Druckqualität übernehmen','Den Auftrag als eingetroffen buchen, obwohl bisher nur die Zusage vorliegt'],
+  correct:0,log:'Neue Lieferzusage geprüft',detail:'FairWear bestätigt Mittwoch, 11 Uhr, für alle 120 druckgeeigneten Hoodies. Die Bestellung ist im System dokumentiert.',
+  view:mail('FairWear · Kundenservice','Lieferbestätigung PO-2481-B',['60 × M und 60 × L kommen am Mittwoch um 11 Uhr.','Die Ware ist für das bestellte Druckverfahren freigegeben.'])
+ }};
+ by('personal-advanced','pa-nachfrage').variants={key:'pa-retry-count','1':{
+  title:'Ergänzten Nachweis erneut prüfen',
+  lead:'Nach Ihrer zweiten Rückfrage hat Samira die fehlende Seite nachgereicht. Prüfen Sie jetzt den vollständigen Tätigkeitsnachweis.',
+  prompt:'Was machen Sie mit der Ergänzung?',
+  detail:'Der ergänzte Tätigkeitsnachweis ist eingegangen und wurde geprüft.'
+ }};
+ by('produktion-advanced','qa-test').variants={key:'qa-recheck',yes:{
+  title:'Neuen Probedruck prüfen',
+  lead:'Nach der Korrektur stimmt die Druckposition. Der neue Probedruck zeigt keine Fehler mehr.',
+  prompt:'Wie geht es jetzt weiter?',
+  options:['Den erfolgreichen Probedruck freigeben und die Serie starten','Die Freigabe aufschieben, obwohl die vereinbarten Prüfmerkmale erfüllt sind','Die Serienproduktion ohne dokumentierten Prüfbefund beginnen'],
+  correct:0,log:'Korrigierten Probedruck freigegeben',detail:'Der zweite Probedruck erfüllt die Vorgaben. Die Serie darf beginnen.',
+  view:doc('PRÜFPROTOKOLL PROBEDRUCK',[['Motiv','freigegeben'],['Druckposition','nach Korrektur passend'],['Prüfergebnis','bestanden']])
+ }};
+ // Auf dem Niveau der INFO-Kurse UE 3/4: zwei XOR-Entscheidungen, zwei
+ // AND-Gateways und eine Rückführung (im Produktionsfall).
+ cases['produktion-advanced'].processLogic.gateways=['Druckdatei freigegeben?','Probedruck in Ordnung?'];
+ // Die Prozessschritte benutzen verständliche Alltagssprache, Fachbegriffe bleiben
+ // dort bestehen, wo sie für die spätere BPMN-Modellierung benötigt werden.
+ const simpler=[
+  [/\bverbindlich dokumentieren\b/gi,'schriftlich festhalten'],
+  [/\bverbindlich festhalten\b/gi,'schriftlich festhalten'],
+  [/\bfachlich nachvollziehbar\b/gi,'gut begründet'],
+  [/\bfachlich richtig\b/gi,'sachlich richtig'],
+  [/\bfachlich korrekt\b/gi,'richtig'],
+  [/\bsachlich klären\b/gi,'inhaltlich klären'],
+  [/\bprotokollieren\b/gi,'im Protokoll festhalten'],
+  [/\bProtokollieren\b/g,'Im Protokoll festhalten'],
+  [/\bErforderlich\b/g,'Nötig'],
+  [/\berforderlich\b/g,'nötig'],
+  [/\bAbweichung\b/g,'Unterschied'],
+  [/\bAbweichungen\b/g,'Unterschiede'],
+  [/\babweichende\b/g,'unterschiedliche'],
+  [/\bAbgleich\b/g,'Vergleich']
+ ];
+ const simplify=(v)=>{if(typeof v!=='string')return v;for(const [a,b] of simpler)v=v.replace(a,b);return v;};
+ for(const c of Object.values(cases)){
+  c.description=simplify(c.description);
+  for(const st of c.steps){
+   for(const k of ['title','lead','prompt','log','detail'])if(typeof st[k]==='string')st[k]=simplify(st[k]);
+   if(st.type==='choice')st.options=st.options.map(simplify);
+   if(st.type==='branch')st.options.forEach(o=>{o.label=simplify(o.label);o.log=simplify(o.log)});
+   if(st.variants)for(const variant of Object.values(st.variants)){
+    for(const k of ['lead','prompt','log','detail'])if(typeof variant[k]==='string')variant[k]=simplify(variant[k]);
+    if(variant.options&&typeof variant.options[0]==='string')variant.options=variant.options.map(simplify);
+   }
+  }
+ }
  // Fachliche Regeln: 6–8 protokollierte Schritte, mindestens eine echte bedingte Wahl.
  for(const [id,x] of Object.entries(cases)){
-  if(x.steps.length<6||x.steps.length>8)throw Error(`${id}: ${x.steps.length} Schritte – gefordert 6–8`);
-  if(x.model.length<6||x.model.length>8)throw Error(`${id}: ${x.model.length} BPMN-Tätigkeiten`);
+  x.id=id;
+  if(x.steps.length<6||x.steps.length>(x.kind==='advanced'?6:8))throw Error(`${id}: ${x.steps.length} Schritte`);
+  if(x.model.length<6||x.model.length>(x.kind==='advanced'?6:8))throw Error(`${id}: ${x.model.length} BPMN-Tätigkeiten`);
   if(x.gateway.length<1||x.gateway.length>2)throw Error(id+': 1–2 Entscheidungen benötigt');
   if(!x.steps.some(v=>v.type==='branch')){
    // Das zweite XOR ist fachlich bedingt und wird durch die vorgegebenen Falldaten entschieden.

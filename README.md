@@ -1,53 +1,58 @@
-# CampusPrint – Prozesswelt V5 · Unterrichtsreihe WR/INFO, Klasse 11
+# CampusPrint – Prozesswelt V6
 
-**Eigenständiger WR-UE-2-Lernkurs**, ausgerichtet an den begleitenden Informatik-Kursen zu BPMN 2.0 (insbesondere UE 3/4). Die fünf Unternehmensabteilungen besitzen jeweils einen Einführungs-, einen anspruchsvolleren und einen freiwilligen Bonusprozess, insgesamt **15 unabhängig startbare Geschäftsprozesse**.
+**WR UE 2 · Klasse 11 · fünf Abteilungen · 15 unabhängig startbare Geschäftsprozesse**  
+Stand: 02.12.2026
 
-## Überarbeitete Unterrichtsfälle
+Dieses Paket enthält den direkt in GitHub/Netlify einsetzbaren **Schülerkurs**. Grundlage ist die bisherige CampusPrint-Prozesswelt V5; die BPMN-Aufgaben berücksichtigen insbesondere die Grundlagen aus INFO UE 3/4 (XOR, AND, Rückführung, Pools, Nachrichten und Datenobjekte). Projekt- und Personennamen sowie Preise sind fiktive Unterrichtsdaten.
 
-| Abteilung | Einführung | Anspruchsvoller Fall | Bonus |
+## Neu in V6
+
+- **Anspruchsvolle Prozesse:** Je Abteilung genau **sechs unterschiedliche Bearbeitungsstationen**; pro BPMN-Muster sechs Tätigkeiten, **zwei XOR-Entscheidungen**. Die zusätzlichen Strukturmerkmale wurden beibehalten: Einkauf, Personal und Produktion mit Rückführung; Produktion mit AND-Aufspaltung und AND-Zusammenführung. Bei einer tatsächlich durchlaufenen Schleife kann eine vorhandene Station erneut geöffnet werden; das ist keine siebte unterschiedliche Station.
+- **Einführungsprozesse und Bonusfälle:** Jeweils sieben Bearbeitungsschritte. Die Einführungsfälle schließen mit einer BPMN-Zuordnung ab, die anspruchsvollen mit eigenständiger Papiermodellierung; Bonusfälle bleiben freiwillig. Die bearbeiteten Abläufe erzeugen in der Regel **sechs bis acht** inhaltliche Protokolleinträge; bei den beiden wiederholten Kontrollen von Einkauf und Produktion sieben.
+- **Sprache:** Aufgaben, Handlungsalternativen und Hinweise wurden für Klasse 11 vereinfacht, ohne die wichtigen Fachbegriffe (z. B. Freigabe, Teilzahlung, Rückschleife, XOR/AND) zu streichen. Es bleiben realistische, nicht offensichtlich unpassende Antwortmöglichkeiten.
+- **Gerätewahl beim Kursstart:** **Handy** oder **PC/Tablet**. Die Auswahl wird **nur auf dem verwendeten Gerät** gespeichert und kann oben jederzeit geändert werden. Dadurch wird nicht versehentlich die Handy-Ansicht auf einen angemeldeten Schul-PC übertragen.
+- **Handy-Ansicht:** kompakte einzelne Prozesskarten, direktes Öffnen des aktuellen Schritts ohne Spielfigurbewegung, größere Tippflächen, verständliche Abteilungsauswahl und direkt geöffnete Auswahllisten bei BPMN-Zuordnungen. Die Grafik bleibt horizontal verschiebbar.
+- **PC-/Tablet-Ansicht:** Raumerkundung, Tastatur-/Maussteuerung und HTML-Drag-and-drop; Antippen und Auswahllisten sind ebenfalls möglich. Die gewählte Ansicht ist unabhängig von der Fensterbreite, wobei die Darstellung weiterhin responsiv ist.
+- **Lösungen:** Aufgabenantworten und BPMN-Musterlösungen sind nach zwei Bestätigungen sichtbar. Eine bloße Anzeige zählt nicht als gelöste Aufgabe. Die separat bearbeitbaren `.drawio`-Lehrkraftdateien liegen in einem **anderen ZIP**.
+
+## Fachliche Fälle
+
+| Abteilung | Einführung | Anspruchsvoller Prozess (6 Stationen) | Bonus |
 |---|---|---|---|
-| Einkauf | Materialbedarf und Bestandsprüfung | Lieferausfall, Lieferantenwechsel, Freigabe und Rückführung | Mengenrabatt, Lagergrenze und Kapitalbindung |
-| Vertrieb | Unvollständige Kundenanfrage | Sonderwunsch, Preisrechnung, Machbarkeit und Kundenvariante | Druckreklamation und Wahl der Abhilfe |
-| Personal | Weiterbildungsanfrage, Budget und Dienstplan | Fehlender Bewerbungsnachweis und erneute Prüfung | Schichttausch, Qualifikation und Freigabe |
-| Buchhaltung | Eingangsrechnung sachlich und rechnerisch prüfen | Teilzahlung, 600 € Restforderung, Zahlung oder Nachfrist | Skontoberechnung und freigegebene Zahlung |
-| Produktion & Qualität | Auftrag, Druckvorlage und Material planen | AND-parallele Maschinen-/Materialprüfung, Erstmuster und Nacharbeit | Fehlercharge, Nacharbeit, Nachprüfung und Ausschuss |
+| Einkauf | Fehlmengen M/L berechnen | Verspätete Zusage, Ersatzlieferant, Freigabe, erneute Lieferprüfung | Mengenrabatt gegen Lagerraum und Kapitalbindung |
+| Vertrieb | Kundenanfrage vervollständigen | Preis für Sonderfarbe, Liefertermin, zwei Kundenvarianten | Druckreklamation bearbeiten |
+| Personal | Weiterbildung und Dienstplan | Bewerbungsnachweis nachfordern, Eignung prüfen, ggf. erneut nachfordern | Schichttausch und Qualifikation |
+| Buchhaltung | Eingangsrechnung prüfen | Teilzahlung zu 1.500 €, Rest 600 €, belegte Nachzahlung oder Nachfrist | Skonto und Zahlungsfreigabe |
+| Produktion/Qualität | Produktionsauftrag vorbereiten | Parallele Maschinen-/Materialprüfung, Probedruck, Korrektur und erneuter Test | Fehlerhafte Charge und Nacharbeit |
 
-**Jeder Fall enthält sieben oder acht fachlich sinnvolle Bearbeitungsschritte (Tätigkeiten).** Bei den anspruchsvollen und freiwilligen Fällen werden jeweils sieben bis acht konkrete Vorgänge getrennt protokolliert. Prozessmodelle enthalten 1–2 Entscheidungen; sinnvoll ausgewählte Fälle enthalten zusätzlich eine Rückschleife bzw. eine AND-Aufspaltung mit Zusammenführung. Die Fallzahlen stammen ausschließlich aus dem fiktiven Modellunternehmen.
+**BPMN-Hinweis:** Die Musterlösungen sind übersichtliche Schulmodelle. Bei der Bewertung gelten auch andere fachlich korrekte Modellierungsvarianten, wenn Entscheidungen, Flüsse, Synchronisierung und Endbedingungen richtig sind.
 
-In der **Einführung** ordnen die Lernenden die ausgeführten Tätigkeiten in einem vorbereiteten grafischen BPMN-Modell zu. Die Zuordnung ist per Drag-and-drop, Antippen von Karte und Position **oder über eine Auswahl-Liste** möglich. Sie lässt sich beliebig korrigieren. In einem **anspruchsvollen Fall** werden die Tätigkeiten zunächst selbst ausgeführt, danach zeichnet die lernende Person auf Papier ein BPMN. Eine Strukturhilfe ist nach zwei Warnschritten verfügbar; sie erledigt die Aufgabe nicht. Eine **Musterlösung** ist auf ausdrücklichen Wunsch nach zwei Bestätigungen erreichbar, ohne die Zuordnung/Modellierung als richtig zu verbuchen. Für Bonusfälle ist ebenfalls eine Modelllösung erreichbar.
+## Fortschritt und Konten
 
-Fachlich korrekte Entscheidungsalternativen sind kontextbezogen und unterscheiden sich hinsichtlich Kosten, Fristen, Informationsqualität und Freigaben. Viele Fälle enthalten einen konkreten, begründeten Alternativweg. **Eine Verzweigung ist nicht stets eine Wahl ohne Einschränkung:** Bindende Regeln (z. B. fachliche Eignung oder fehlende Zahlungsbelege) müssen im Einzelfall beachtet werden. Die BPMN-Modelle sind schulische, schematische Ablaufdarstellungen; individuelle Lösungen können weitere fachlich sinnvolle Detaillierungen enthalten.
+Alle 15 Prozesse sind frei wählbar, einzeln zurücksetzbar und besitzen getrennte Protokolle und Lernstände. XP, Coins, Ausstattungen, Abzeichen und der freiwillige Wissenscheck bleiben erhalten. Im Gastmodus wird lokal gespeichert. Eine freiwillige Registrierung mit Nickname, Passwort und Lerngruppe nutzt Netlify Functions und Netlify Blobs. Der Lehrkraftbereich unter `/teacher.html` zeigt Fortschritte und erlaubt die bisherigen Konten- und Reset-Funktionen. Keine Klarnamen oder anderweitig verwendeten Passwörter eintragen.
 
-## Lernstände, Gamification und Datenschutz
+**Spielstände aus V3/V4/V5:** Das gleiche Speicherformat und dieselbe Netlify-Blobs-Struktur werden weiter genutzt. Abgeschlossene ältere Prozesse bleiben als abgeschlossen gespeichert; bei erneuter Bearbeitung bitte den jeweiligen Fall zurücksetzen. **Nicht abgeschlossene V5-Fälle der Kategorie „anspruchsvoll“ starten wegen der geänderten Schrittfolge neu**, die übrigen unvollständigen Prozesse bleiben erhalten. Die Wahl der Geräteansicht wird nicht in die Cloud kopiert.
 
-Alle 15 Prozesse können **jederzeit unabhängig gestartet**, gewechselt, unterbrochen, weitergespielt und einzeln zurückgesetzt werden. Sie besitzen eigene Schritte, Entscheidungsvarianten, Protokolle und BPMN-Hilfestände. Der Wissenscheck aus UE 1 ist freiwillig. XP, Coins, Avatar-Outfits und Abzeichen bleiben erhalten. Die spielbare Raumdarstellung und die Arbeitsplatzauswahl sind erhalten.
+## GitHub und Netlify
 
-Im Gastmodus bleibt der Fortschritt lokal. Freiwillige Registrierung mit selbst gewähltem Nickname, Passwort und Lerngruppe ermöglicht über **Netlify Functions und Netlify Blobs** geräteübergreifende Speicherung. Keine Klarnamen oder anderweitig verwendeten Passwörter eintragen. Im Lehrkraftbereich sind Gruppenzuordnung, Fortschrittsübersicht der 15 Fälle, Lösungs- und Hilfenutzung, Reset, Kontenlöschung sowie Passwort-Neuvergabe vorgesehen. Bereits vorhandene Lernstände aus V3/V4 werden beim Öffnen auf die neuen Schrittzahlen übertragen; die historischen Protokolle bleiben erhalten. Bei einer tatsächlich neu bearbeiteten Aufgabe empfiehlt sich ein Einzelfall-Reset, da die alten Schritte inhaltlich anders sein können.
+1. ZIP **entpacken** und die Projektdateien direkt in das Hauptverzeichnis eines GitHub-Repositories hochladen.
+2. In Netlify das GitHub-Repository verbinden. `netlify.toml` verwendet `npm run build`, veröffentlicht aus `dist` und nutzt `netlify/functions`.
+3. Die Umgebungsvariable `TEACHER_ACCESS_CODE` als eigenes Geheimnis von **mindestens 12 Zeichen** festlegen.
+4. Ggf. neu deployen. Keine Supabase- oder SQL-Einrichtung erforderlich.
 
-## Installation: GitHub + Netlify
+`node_modules/`, `dist/`, Testbilder und die internen Draw.io-Musterlösungen gehören **nicht** in das Repository-Paket.
 
-1. ZIP **entpacken** und die Projektdateien direkt ins Hauptverzeichnis eines GitHub-Repositories übernehmen; nicht die ZIP-Datei selbst hochladen.
-2. GitHub-Repository in Netlify importieren. `netlify.toml` legt `npm run build`, das Veröffentlichungsverzeichnis `dist` und das Funktionsverzeichnis `netlify/functions` fest.
-3. Unter *Site configuration → Environment variables* einen eigenen geheimen `TEACHER_ACCESS_CODE` von mindestens **12 Zeichen** festlegen. Danach ggf. neu deployen.
-4. Lehrkraftbereich unter `https://IHRE-SEITE.netlify.app/teacher.html` öffnen.
-
-Kein SQL-Editor, kein Supabase, keine globale `AUTH`-Umgebungsvariable. Für Cloud-Zugang ist der veröffentlichte Netlify-Dienst erforderlich; rein statisches Hosting bietet nur den Gastmodus. Die ZIP enthält **keine** Verzeichnisse `node_modules/` oder `dist/` und keine Lehrkraft-Musterlösungen als separate Draw.io-Dateien.
-
-## Testen
+## Qualitätssicherung
 
 ```bash
 npm test
 npm run build
 ```
 
-Die Tests simulieren die tatsächlichen JavaScript-Interaktionshandler für sämtliche 15 Fälle, alle Rechenfelder, die BPMN-Zuordnung per Drop, Touch und Auswahl-Liste sowie Lösungsanzeige, Papierhilfe und die beiden Zahlungsvarianten. Zusätzlich werden die BPMN-Graphen auf referenzielle Integrität, Loop-Pfeile, AND-Synchronisierung und die Modellgrößen geprüft. Die Konten- und Admin-API wird mithilfe einer lokalen In-Memory-Nachbildung des Blobs-Speichers getestet. 
+Die 12 automatisierten Tests prüfen alle 15 Fälle einschließlich Berechnungen, richtige/falsche Entscheidungen, Varianten und Schleifendurchläufe, sechs Stationen in jedem anspruchsvollen Prozess, BPMN-Graphen, Zuordnung per Drop/Antippen/Auswahlliste, Lösungsanzeige, Gerätewahl und simulierte Netlify-Cloudkonten. Einzelheiten und Grenzen stehen in `TESTBERICHT.md`.
 
-**Grenze der Prüfung:** Ein automatisierter Browser-/Gerätetest in der bereitstellenden Umgebung war nicht möglich. Die Darstellung, die Bedienung auf echten Smartphones, die produktiven Netlify Functions/Blobs und das reale GitHub/Netlify-Deployment sind zusätzlich im vorgesehenen Schulbetrieb zu testen. Das beigelegte `TESTBERICHT.md` dokumentiert, was tatsächlich geprüft wurde.
-
-## Lehrkraft-Paket
-
-Die **15 bearbeitbaren `.drawio`-Modelle** und ein Überblick über die Lösungswege werden ausschließlich in einem **separaten Lehrkraft-Paket** geliefert. Dieses Paket **nicht** in das öffentliche GitHub-Repository hochladen. Die optionale Lösungsanzeige innerhalb des Schülerkurses bleibt davon unabhängig und wird erst nach zwei Rückfragen geöffnet.
+**Noch ausstehend:** Eine zuverlässige Prüfung in realen Browsern/Geräten sowie des produktiven Netlify-Deployments. Die Browser-Navigation war in der Erstellungsumgebung gesperrt; daher sind tatsächliche Berührungsgenauigkeit, Scrollverhalten, Zoom und mobile Bildschirmdarstellung nicht abschließend verifiziert. Vor dem Unterricht einmal auf einem Schul-PC und einem Handy ausprobieren.
 
 ## KI-Nachweis
 
-Im Website-Footer mit Datum **02.12.2026** hinterlegt. Die abschließende fachliche/redaktionelle Unterrichtsfreigabe durch die verantwortliche Lehrkraft steht ausdrücklich noch aus.
+Im Footer des Schülerkurses, Stand **02.12.2026**, hinterlegt. Die abschließende fachliche, didaktische und redaktionelle Freigabe durch die Lehrkraft ist noch offen.

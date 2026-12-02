@@ -9,7 +9,77 @@ const textLines=(text,width=23,limit=3)=>{
  if(first.length)out.push(first.join(' '));if(out.length>limit){const a=out.slice(0,limit);a[limit-1]=a[limit-1].replace(/\s+\S*$/,'')+'…';return a;}return out;
 };
 const lineText=(txt,x,y,props='')=>textLines(txt,24,3).map((t,i)=>`<text x="${x}" y="${y+i*16}" ${props}>${svgEscape(t)}</text>`).join('');
+// Kürzere BPMN-Prozessmodelle für die fünf anspruchsvollen Fälle (V6).
+// Jeder Fall hat sechs Tätigkeiten, zwei XOR-Entscheidungen; bei Produktion
+// zusätzlich AND-Aufspaltung/-Zusammenführung und bei Einkauf/Personal/Produktion
+// eine eindeutig beschriftete Rückführung.
+function advancedGraph(c){
+ const id=c.id,meta=c.processLogic||{},isProduction=id==='produktion-advanced';
+ const positions=isProduction?[
+  [170,245],[710,140],[710,360],[1110,245],[1510,360],[1730,245]
+ ]:id==='personal-advanced'?[
+  [170,245],[395,245],[630,245],[900,245],[1315,245],[1740,245]
+ ]:[[170,245],[410,245],[650,245],[1040,245],[1310,245],[1740,245]];
+ const tasks=c.model.map((label,i)=>({id:`t${i}`,type:'task',label,index:i,x:positions[i][0],y:positions[i][1],w:172,h:82}));
+ const nodes=[{id:'start',type:'start',label:'Auslöser',x:70,y:286},...tasks];
+ const edges=[];
+ const add=(from,to,label='',kind='sequence',route='')=>edges.push({from,to,label,kind,route});
+ const xor=(i,x,y=286)=>{const a={id:`xor${i}`,type:'xor',label:meta.gateways[i],x,y};nodes.push(a);return a};
+ const ending=(name,label,x=1835,y=430)=>{nodes.push({id:name,type:'end',label,x,y});return name};
+ add('start','t0');
+ if(id==='einkauf-advanced'){
+  xor(0,875);xor(1,1540);
+  add('t0','t1');add('t1','t2');add('t2','xor0');
+  add('xor0','t3','Nein: zu spät');add('xor0','end','Ja: pünktlich','sequence','over');
+  add('t3','t4');add('t4','xor1');add('xor1','t5','Ja: genehmigt');
+  const blocked=ending('not-approved','Freigabe fehlt',1570,437);
+  add('xor1',blocked,'Nein: klären','sequence','lower');
+  add('t5','t2','Neue Zusage prüfen','sequence','loop');
+ }else if(id==='personal-advanced'){
+  xor(0,1148);xor(1,1564);
+  add('t0','t1');add('t1','t2');add('t2','t3');add('t3','xor0');
+  add('xor0','t4','Ja: vollständig');add('xor0','t2','Nein: nachfordern','sequence','loop');
+  add('t4','xor1');add('xor1','t5','Ja: geeignet');
+  const no=ending('rejected','Begründete Absage',1570,435);add('xor1',no,'Nein','sequence','lower');
+  add('t5','end');
+ }else if(id==='vertrieb-advanced'){
+  xor(0,874);xor(1,1538);
+  add('t0','t1');add('t1','t2');add('t2','xor0');
+  add('xor0','t3','Nein: später');add('xor0','t4','Ja: Termin passt','sequence','over');
+  add('t3','t4');add('t4','xor1');
+  add('xor1','t5','140 / Dienstag');add('xor1','t5','120 / Freitag','sequence','branch-merge');add('t5','end');
+ }else if(id==='buchhaltung-advanced'){
+  xor(0,874);xor(1,1538);
+  add('t0','t1');add('t1','t2');add('t2','xor0');
+  add('xor0','t3','Nein: Rest offen');add('xor0','t5','Ja: bezahlt','sequence','over');
+  add('t3','t4');add('t4','xor1');
+  add('xor1','t5','Zahlung belegt');add('xor1','t5','Nachfrist vereinbart','sequence','branch-merge');add('t5','end');
+ }else if(isProduction){
+  xor(0,402);nodes.find(n=>n.id==='xor0').labelPosition='below';xor(1,1355);
+  nodes.push({id:'and-fork',type:'and',label:'Beide Prüfungen starten',x:526,y:286,labelPosition:'above'},{id:'and-join',type:'and',label:'Auf beide Ergebnisse warten',x:975,y:286,labelPosition:'above'});
+  add('t0','xor0');add('xor0','and-fork','Ja: freigegeben');
+  const no=ending('file-blocked','Druckdatei klären',440,438);add('xor0',no,'Nein','sequence','lower');
+  add('and-fork','t1','','sequence','upper');add('and-fork','t2','','sequence','lower');
+  add('t1','and-join','','sequence','upper');add('t2','and-join','','sequence','lower');
+  add('and-join','t3');add('t3','xor1');
+  add('xor1','t5','Ja: freigegeben','sequence','over');add('xor1','t4','Nein: korrigieren','sequence','lower');
+  add('t4','t3','Neuer Probedruck','sequence','loop');add('t5','end');
+ }
+ const right=2050;
+ nodes.push({id:'end',type:'end',label:id==='einkauf-advanced'?'Lieferung gesichert':'Vorgang abgeschlossen',x:1975,y:286});
+ if(meta.external){
+  nodes.push({id:'outside',type:'external',label:meta.external,x:170,y:556});
+  add('outside','t0','Eingang','message');add(id==='einkauf-advanced'?'t5':'t5','outside','Rückmeldung','message');
+ }
+ for(const [i,label] of (meta.dataObjects||[]).slice(0,2).entries()){
+  const node={id:'data'+i,type:'data',label,x:390+i*500,y:105};nodes.push(node);add(node.id,'t'+(i===0?0:3),'','association');
+ }
+ return {nodes,edges,width:right+105,height:meta.external?627:525,
+  lanes:meta.lanes||[],parallel:!!meta.parallel,loop:!!meta.loop,
+  gateways:nodes.filter(n=>n.type==='xor').map(n=>n.label),external:meta.external};
+}
 export function createBpmnGraph(c){
+ if(c.kind==='advanced'&&c.model.length===6)return advancedGraph(c);
  const n=c.model.length,meta=c.processLogic||{},isParallel=!!meta.parallel,isLoop=!!meta.loop;
  if(n<6||n>8)throw Error('Modell muss 6–8 Tätigkeiten besitzen');
  const gates=isParallel?[4]:[Math.min(n-3,3),Math.min(n-2,5)];
@@ -118,7 +188,7 @@ function renderSvgNodes(graph,filled,labels,mode){return graph.nodes.map(n=>{
  if(n.type==='start')return `<circle class="bpmn-start" cx="${n.x}" cy="${n.y}" r="19"/>${lineText(n.label,n.x,n.y-34,'class="bpmn-event-label" text-anchor="middle"')}`;
  if(n.type==='end')return `<circle class="bpmn-end" cx="${n.x}" cy="${n.y}" r="20"/>${lineText(n.label,n.x,n.y-32,'class="bpmn-event-label" text-anchor="middle"')}`;
  if(n.type==='xor'||n.type==='and'){
-  const sign=n.type==='and'?'+':'×';return `<polygon class="${n.type==='and'?'bpmn-and':'bpmn-xor'}" points="${n.x},${n.y-27} ${n.x+27},${n.y} ${n.x},${n.y+27} ${n.x-27},${n.y}"/><text x="${n.x}" y="${n.y+8}" text-anchor="middle" class="bpmn-gateway-sign">${sign}</text>${lineText(n.label,n.x,n.y-58,'class="bpmn-event-label" text-anchor="middle"')}`;
+  const sign=n.type==='and'?'+':'×';return `<polygon class="${n.type==='and'?'bpmn-and':'bpmn-xor'}" points="${n.x},${n.y-27} ${n.x+27},${n.y} ${n.x},${n.y+27} ${n.x-27},${n.y}"/><text x="${n.x}" y="${n.y+8}" text-anchor="middle" class="bpmn-gateway-sign">${sign}</text>${lineText(n.label,n.x,n.labelPosition==='below'?n.y+70:n.labelPosition==='above'?n.y-96:n.y-58,'class="bpmn-event-label" text-anchor="middle"')}`;
  }
  if(n.type==='data'){return `<path class="bpmn-data" d="M${n.x-44},${n.y-22} h67 l17,17 v30 h-84 z m67,0 v17 h17"/>${lineText(n.label,n.x,n.y+43,'class="bpmn-event-label" text-anchor="middle"')}`;}
  if(n.type==='external')return `<rect class="bpmn-outside" x="${n.x-67}" y="${n.y-25}" width="134" height="50" rx="8"/><text x="${n.x}" y="${n.y+5}" class="bpmn-svg-tasklabel" text-anchor="middle">${svgEscape(n.label)}</text>`;

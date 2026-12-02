@@ -1,11 +1,11 @@
 {
   "name": "campusprint-prozesswelt-fuenf-abteilungen",
-  "version": "5.0.0",
+  "version": "6.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --no-warnings --experimental-loader ./tests/mock-loader.mjs --test tests/cases-v5.test.mjs tests/server-v5.test.mjs tests/ui-v5.test.mjs",
+    "test": "node --no-warnings --experimental-loader ./tests/mock-loader.mjs --test tests/cases-v6.test.mjs tests/server-v6.test.mjs tests/ui-v6.test.mjs",
     "start": "python3 -m http.server 4173 --directory public"
   },
   "engines": {

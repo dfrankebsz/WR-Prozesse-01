@@ -17,7 +17,7 @@
         <span><strong>CampusPrint</strong><small>PROZESSWELT</small></span>
       </a>
       <div class="topbar-center"><span class="status-pulse"></span><span id="topDept">Fünf Abteilungen</span><span class="top-divider"></span><span>WR · Geschäftsprozesse</span></div>
-      <div class="top-actions"><span class="save-status" id="saveStatus">Gast · lokal</span><button class="profile-btn" id="accountBtn" type="button">♙ Gast / Anmelden</button><button class="icon-btn" type="button" id="wardrobeBtn" title="Avatar anpassen" aria-label="Avatar anpassen">✦</button><button class="icon-btn" type="button" id="trophyBtn" title="Abzeichen anzeigen" aria-label="Abzeichen anzeigen">🏅</button><button class="icon-btn" type="button" id="guideBtn" aria-label="Steuerungshilfe öffnen" title="Steuerung">?</button><button class="icon-btn" type="button" id="resetBtn" aria-label="Spielstand zurücksetzen" title="Zurücksetzen">↺</button></div>
+      <div class="top-actions"><span class="save-status" id="saveStatus">Gast · lokal</span><button class="profile-btn" id="accountBtn" type="button">♙ Gast / Anmelden</button><button class="icon-btn" type="button" id="wardrobeBtn" title="Avatar anpassen" aria-label="Avatar anpassen">✦</button><button class="icon-btn" type="button" id="trophyBtn" title="Abzeichen anzeigen" aria-label="Abzeichen anzeigen">🏅</button><button class="device-switch" type="button" id="deviceSwitch" aria-label="Geräteansicht ändern">Ansicht wählen</button><button class="icon-btn" type="button" id="guideBtn" aria-label="Steuerungshilfe öffnen" title="Steuerung">?</button><button class="icon-btn" type="button" id="resetBtn" aria-label="Spielstand zurücksetzen" title="Zurücksetzen">↺</button></div>
     </header>
     <div class="content-grid">
       <aside class="sidebar" aria-label="Abteilungen und frei wählbare Prozesse">
@@ -36,6 +36,7 @@
           <div class="mission-heading-text"><span class="section-eyebrow" id="phaseLabel">FREIE PROZESSWAHL</span><h2 id="missionTitle">Wählen Sie Ihren Fall.</h2><p id="missionSubtitle">Lernstände und Vorgangsprotokolle sind für jeden Prozess getrennt.</p></div>
           <div class="kpi-row"><div class="mission-kpi"><span>XP</span><strong id="scoreDisplay">000</strong></div><div class="mission-kpi coin-kpi"><span>COINS</span><strong id="coinDisplay">0</strong></div><div class="mission-kpi badge-kpi"><span>ABZEICHEN</span><strong id="badgeDisplay">0</strong></div></div>
         </section>
+        <nav id="mobileDeptSwitch" class="mobile-dept-switch" role="group" aria-label="Abteilung auswählen"></nav>
         <section class="case-chooser" id="caseChooser" aria-labelledby="caseChooserTitle">
           <div class="section-heading"><h3 id="caseChooserTitle">Ihre Einsätze</h3><span>Jeden Auftrag einzeln starten oder fortsetzen</span></div>
           <div id="caseCards" class="case-cards"></div>
@@ -52,8 +53,9 @@
           </div>
         </section>
         <section class="quick-section" aria-labelledby="quickTitle"><div class="section-heading"><h3 id="quickTitle">Arbeitsplätze</h3><span>Auf mobilen Geräten direkt öffnen</span></div><div id="stationDock" class="station-dock"></div></section>
-        <div class="mobile-tip">Sie können Arbeitsplätze antippen, ohne zuvor die Spielfigur zu bewegen.</div>
+        <div class="mobile-tip">Auf dem Handy können Sie die Arbeitsplätze direkt antippen. Sie müssen die Figur nicht bewegen.</div>
       </main>
+      <button id="phoneAction" class="phone-action" type="button" aria-label="Aktuellen Arbeitsschritt direkt öffnen">Aktuellen Arbeitsschritt öffnen</button>
       <aside class="context-panel" aria-label="Aktueller Prozess und geordnete Vorgangsprotokolle">
         <div class="context-head"><span class="section-eyebrow">AUFTRAGSMONITOR</span><span class="context-online">● Aktiv</span></div>
         <div class="context-title"><h3 id="taskCardTitle">Bereit für einen Auftrag</h3><p id="taskCardBody">Wählen Sie einen Fall. Bereits begonnene Prozesse bleiben separat gespeichert.</p></div>
